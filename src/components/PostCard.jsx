@@ -1,14 +1,263 @@
-function PostCard({ post, onLike }) {
-  console.log("Render PostCard:", post.id);
+import { useState } from "react";
+import { CATEGORIES } from "../data/tetData";
+import AvatarBadge from "./AvatarBadge";
+import FestiveIllustration from "./FestiveIllustration";
+
+const REACTION_ITEMS = [
+  { key: "heart", emoji: "❤️", label: "Yêu thích" },
+  { key: "lixi", emoji: "🧧", label: "Thả Lì Xì" },
+  { key: "flower", emoji: "🌸", label: "Hoa Xuân" },
+  { key: "clap", emoji: "👏", label: "Vỗ tay" },
+];
+
+const QUICK_COMMENTS = [
+  "Chúc mừng năm mới Đinh Mùi 2027! 🧧",
+  "Vạn sự như ý, an khang thịnh vượng! 🌸",
+  "Đỉnh quá, cho xin vía may mắn nha! ✨",
+];
+
+function formatVnd(amount) {
+  return `${amount.toLocaleString("vi-VN")}đ`;
+}
+
+function renderContentWithHashtags(text, onSelectHashtag) {
+  const parts = text.split(/(#[A-Za-z0-9_À-ỹ]+)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("#") && part.length > 1) {
+      return (
+        <button
+          key={idx}
+          type="button"
+          className="inline-hashtag"
+          onClick={() => onSelectHashtag(part)}
+        >
+          {part}
+        </button>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+function PostCard({
+  post,
+  currentUserName,
+  onReact,
+  onGiftLixi,
+  onAddComment,
+  onToggleBookmark,
+  onDeletePost,
+  onSelectHashtag,
+  onSharePost,
+}) {
+  const [showComments, setShowComments] = useState(false);
+  const [commentText, setCommentText] = useState("");
+
+  const categoryInfo = CATEGORIES.find((c) => c.id === post.category);
+  const totalReactions =
+    post.reactions.heart +
+    post.reactions.lixi +
+    post.reactions.flower +
+    post.reactions.clap;
+
+  const isOwnPost = post.author === currentUserName;
+
+  function handleCommentSubmit(e) {
+    e.preventDefault();
+    const trimmed = commentText.trim();
+    if (!trimmed) return;
+    onAddComment(post.id, trimmed);
+    setCommentText("");
+    setShowComments(true);
+  }
+
   return (
-    <article className="post-card">
-      <div className="post-meta"><strong>{post.author}</strong><span>{post.time}</span></div>
-      <p>{post.content}</p>
-      <div className="post-actions">
-        <span>{post.likes} lượt thích</span>
-        <button onClick={() => onLike(post.id)}>Thích</button>
+    <article className={`post-card post-card--${post.cardTheme || "classic"}`}>
+      <header className="post-card__header">
+        <div className="post-card__author-wrap">
+          <AvatarBadge
+            src={post.avatarImage}
+            text={post.avatarText}
+            bg={post.avatarBg}
+            alt={post.author}
+            className="avatar-badge avatar-badge--lg"
+          />
+          <div>
+            <div className="post-card__author-line">
+              <strong>{post.author}</strong>
+              {post.featured && <span className="featured-pill">🔥 Nổi bật</span>}
+              {post.mood && <span className="mood-pill">{post.mood}</span>}
+            </div>
+            <div className="post-card__meta">
+              <span>{post.handle}</span>
+              <span>·</span>
+              <span>📍 {post.location}</span>
+              <span>·</span>
+              <span>{post.time}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="post-card__top-actions">
+          {categoryInfo && (
+            <span className="category-pill">
+              {categoryInfo.icon} {categoryInfo.label}
+            </span>
+          )}
+          <button
+            type="button"
+            className={`icon-btn ${post.bookmarked ? "icon-btn--saved" : ""}`}
+            onClick={() => onToggleBookmark(post.id)}
+            title={post.bookmarked ? "Bỏ lưu bài viết" : "Lưu bài viết"}
+          >
+            {post.bookmarked ? "🔖" : "📑"}
+          </button>
+          {isOwnPost && (
+            <button
+              type="button"
+              className="icon-btn icon-btn--danger"
+              onClick={() => onDeletePost(post.id)}
+              title="Xóa bài viết"
+            >
+              🗑️
+            </button>
+          )}
+        </div>
+      </header>
+
+      <div className="post-card__body">
+        <p className="post-card__text">
+          {renderContentWithHashtags(post.content, onSelectHashtag)}
+        </p>
+
+        {post.customImage && (
+          <div className="post-card__media">
+            <img src={post.customImage} alt={`Ảnh bài viết của ${post.author}`} />
+          </div>
+        )}
+
+        {!post.customImage && post.illustration && post.illustration !== "none" && (
+          <div className="post-card__media">
+            <FestiveIllustration type={post.illustration} />
+          </div>
+        )}
       </div>
+
+      <div className="post-card__stats">
+        <span>✨ {totalReactions} lượt tương tác</span>
+        <div className="post-card__stats-right">
+          <span>🧧 Đã nhận {formatVnd(post.lixiReceived || 0)}</span>
+          <button
+            type="button"
+            className="link-btn"
+            onClick={() => setShowComments((prev) => !prev)}
+          >
+            💬 {post.comments.length} bình luận
+          </button>
+        </div>
+      </div>
+
+      <div className="post-card__actions">
+        <div className="reaction-group">
+          {REACTION_ITEMS.map((item) => {
+            const active = post.userReaction === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                className={`reaction-btn ${active ? "reaction-btn--active" : ""}`}
+                onClick={() => onReact(post.id, item.key)}
+                title={item.label}
+              >
+                <span>{item.emoji}</span>
+                <span>{post.reactions[item.key]}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="post-card__secondary-actions">
+          <button
+            type="button"
+            className="btn-lixi-gift"
+            onClick={() => onGiftLixi(post.id)}
+            title="Gửi lì xì may mắn 20.270đ (lộc 2027)"
+          >
+            🧧 Mừng tuổi
+          </button>
+          <button
+            type="button"
+            className="btn-soft-sm"
+            onClick={() => setShowComments((prev) => !prev)}
+          >
+            💬 Bình luận
+          </button>
+          <button
+            type="button"
+            className="btn-soft-sm"
+            onClick={() => onSharePost(post)}
+          >
+            📤 Chép lời chúc
+          </button>
+        </div>
+      </div>
+
+      {showComments && (
+        <div className="comments-box">
+          {post.comments.length > 0 ? (
+            <ul className="comments-list">
+              {post.comments.map((cmt) => (
+                <li key={cmt.id} className="comment-item">
+                  <AvatarBadge
+                    src={cmt.avatarImage}
+                    text={cmt.avatarText}
+                    bg={cmt.avatarBg}
+                    alt={cmt.author}
+                    className="avatar-badge avatar-badge--sm"
+                  />
+                  <div className="comment-item__bubble">
+                    <div className="comment-item__head">
+                      <strong>{cmt.author}</strong>
+                      <span>{cmt.time}</span>
+                    </div>
+                    <p>{cmt.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="comments-empty">Chưa có bình luận nào. Hãy mở hàng lời chúc đầu tiên nhé! 🌸</p>
+          )}
+
+          <div className="quick-comments">
+            {QUICK_COMMENTS.map((qc, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className="tag-chip"
+                onClick={() => onAddComment(post.id, qc)}
+              >
+                {qc}
+              </button>
+            ))}
+          </div>
+
+          <form className="comment-form" onSubmit={handleCommentSubmit}>
+            <input
+              type="text"
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              placeholder="Viết bình luận chúc Tết 2027..."
+              aria-label="Viết bình luận"
+            />
+            <button type="submit" className="btn-primary btn-sm" disabled={!commentText.trim()}>
+              Gửi
+            </button>
+          </form>
+        </div>
+      )}
     </article>
   );
 }
+
 export default PostCard;
