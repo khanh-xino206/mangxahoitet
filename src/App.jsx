@@ -39,8 +39,31 @@ const LIXI_AMOUNTS = [68000, 88000, 128000, 168000, 202700, 268000];
 const DEFAULT_WALLET_BALANCE = 2027000;
 
 // Chuẩn hóa thông tin người dùng đọc từ localStorage và bổ sung avatar mặc định nếu chưa bị xóa
-function hydrateUser(savedUser) {
-  if (!savedUser) return DEFAULT_USER;
+function createAuthUserProfile(authUser) {
+  const name =
+    authUser.user_metadata?.full_name?.trim() ||
+    authUser.email?.split("@")[0] ||
+    DEFAULT_USER.name;
+  const emailName = authUser.email?.split("@")[0] || "xuan";
+  const handleName = emailName.toLowerCase().replace(/[^a-z0-9._-]/g, "") || "xuan";
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
+  return {
+    ...DEFAULT_USER,
+    name,
+    handle: `@${handleName}`,
+    avatarText: initials || DEFAULT_USER.avatarText,
+  };
+}
+
+function hydrateUser(savedUser, fallbackUser = DEFAULT_USER) {
+  if (!savedUser) return fallbackUser;
   const fixedText = savedUser.avatarText === "B2" ? "BX" : savedUser.avatarText;
   const fixedLocation =
     savedUser.location === "TP. Hồ Chí Minh" ? "TP.HCM" : savedUser.location;
@@ -56,13 +79,15 @@ function hydrateUser(savedUser) {
 }
 
 // Chuẩn hóa danh sách bài viết và bình luận từ localStorage (đồng bộ avatar, bài nổi bật)
-function hydratePosts(savedPosts, user) {
+function hydratePosts(savedPosts, user, previousUser = null) {
   if (!Array.isArray(savedPosts)) return INITIAL_POSTS;
   return savedPosts.map((post) => {
-    const isCurrentUser = post.handle === user.handle;
+    const isCurrentUser =
+      post.handle === user.handle ||
+      (previousUser?.handle && post.handle === previousUser.handle) ||
+      (!post.handle && previousUser && post.author === previousUser.name);
     const postAvatar =
-      post.avatarImage ||
-      (isCurrentUser ? user.avatarImage : AVATAR_BY_AUTHOR[post.author]) ||
+      (isCurrentUser ? user.avatarImage : post.avatarImage || AVATAR_BY_AUTHOR[post.author]) ||
       "";
     const normalizedLixi =
       post.id === 105 && post.lixiReceived === 500000 ? 268000 : post.lixiReceived;
@@ -70,16 +95,35 @@ function hydratePosts(savedPosts, user) {
     const comments = Array.isArray(post.comments)
       ? post.comments.map((cmt) => ({
         ...cmt,
+        ...((previousUser && cmt.handle === previousUser.handle) ||
+        (!cmt.handle && previousUser && cmt.author === previousUser.name)
+          ? {
+            author: user.name,
+            handle: user.handle,
+            avatarText: user.avatarText,
+            avatarBg: user.avatarBg,
+          }
+          : {}),
         avatarImage:
-          cmt.avatarImage ||
-          (cmt.handle === user.handle || cmt.author === user.name
+          (cmt.handle === user.handle ||
+          (previousUser && cmt.handle === previousUser.handle) ||
+          cmt.author === user.name ||
+          (previousUser && cmt.author === previousUser.name)
             ? user.avatarImage
-            : AVATAR_BY_AUTHOR[cmt.author]) ||
+            : cmt.avatarImage || AVATAR_BY_AUTHOR[cmt.author]) ||
           "",
       }))
       : [];
     return {
       ...post,
+      ...(isCurrentUser
+        ? {
+          author: user.name,
+          handle: user.handle,
+          avatarText: user.avatarText,
+          avatarBg: user.avatarBg,
+        }
+        : {}),
       avatarImage: postAvatar,
       lixiReceived: normalizedLixi,
       featured: isFeatured,
@@ -98,9 +142,9 @@ function hydrateFriends(savedFriends) {
 }
 
 // Đọc trạng thái đã lưu từ localStorage, trả về null nếu chưa có hoặc JSON lỗi
-function loadSavedState() {
+function loadSavedState(storageKey = STORAGE_KEY) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) return null;
     return JSON.parse(raw);
   } catch {
@@ -108,13 +152,31 @@ function loadSavedState() {
   }
 }
 
-function App() {
-  const saved = useMemo(() => loadSavedState(), []);
+function App({ authUser, onSignOut }) {
+  const storageKey = `${STORAGE_KEY}:${authUser.id}`;
+  const authDefaultUser = useMemo(() => createAuthUserProfile(authUser), [authUser]);
+  const savedRecord = useMemo(() => {
+    const accountState = loadSavedState(storageKey);
+    if (accountState) return { state: accountState, isLegacy: false };
+    const legacyState = loadSavedState(STORAGE_KEY);
+    return { state: legacyState, isLegacy: Boolean(legacyState) };
+  }, [storageKey]);
+  const saved = savedRecord.state;
 
   // Trạng thái dữ liệu chính (khởi tạo từ localStorage nếu có)
-  const [currentUser, setCurrentUser] = useState(() => hydrateUser(saved?.currentUser));
+  const [currentUser, setCurrentUser] = useState(() =>
+    savedRecord.isLegacy
+      ? authDefaultUser
+      : hydrateUser(saved?.currentUser, authDefaultUser)
+  );
   const [posts, setPosts] = useState(() =>
-    hydratePosts(saved?.posts, hydrateUser(saved?.currentUser))
+    hydratePosts(
+      saved?.posts,
+      savedRecord.isLegacy
+        ? authDefaultUser
+        : hydrateUser(saved?.currentUser, authDefaultUser),
+      savedRecord.isLegacy ? saved?.currentUser : null
+    )
   );
   const [walletBalance, setWalletBalance] = useState(() =>
     typeof saved?.walletBalance === "number" ? saved.walletBalance : DEFAULT_WALLET_BALANCE
@@ -143,17 +205,22 @@ function App() {
     if (showComposer) composerRef.current?.focus();
   }, [showComposer]);
 
-  // Tự động lưu bài viết, hồ sơ, Ví Lộc và bạn bè vào localStorage khi có thay đổi
+  // Lưu dữ liệu trên trình duyệt riêng theo tài khoản đang đăng nhập
   useEffect(() => {
     try {
       localStorage.setItem(
-        STORAGE_KEY,
+        storageKey,
         JSON.stringify({ posts, currentUser, walletBalance, lixiHistory, friends })
       );
-    } catch {
-      // Ignore storage quota errors
+      if (savedRecord.isLegacy) localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      notify(
+        error instanceof Error
+          ? `Không thể lưu dữ liệu trên trình duyệt: ${error.message}`
+          : "Không thể lưu dữ liệu trên trình duyệt."
+      );
     }
-  }, [posts, currentUser, walletBalance, lixiHistory, friends]);
+  }, [storageKey, savedRecord.isLegacy, posts, currentUser, walletBalance, lixiHistory, friends]);
 
   // Cập nhật tiêu đề tab trình duyệt theo số lượng bài viết hiện có
   useEffect(() => {
@@ -384,9 +451,9 @@ function App() {
 
   // Xóa dữ liệu localStorage và khôi phục toàn bộ trạng thái mẫu ban đầu
   function handleResetDemo() {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(storageKey);
     setPosts(INITIAL_POSTS);
-    setCurrentUser(DEFAULT_USER);
+    setCurrentUser(authDefaultUser);
     setWalletBalance(DEFAULT_WALLET_BALANCE);
     setLixiHistory([]);
     setFriends(SUGGESTED_FRIENDS);
@@ -481,6 +548,7 @@ function App() {
         onToggleEffects={handleToggleEffects}
         currentUser={currentUser}
         onOpenProfileModal={() => setShowProfileModal(true)}
+        onSignOut={onSignOut}
       />
 
       <main className="tet-main">

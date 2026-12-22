@@ -12,6 +12,7 @@ function Header({
   onToggleEffects,
   currentUser,
   onOpenProfileModal,
+  onSignOut,
 }) {
   const [searchExpanded, setSearchExpanded] = useState(false);
   const searchInputRef = useRef(null);
@@ -129,6 +130,13 @@ function Header({
               alt={currentUser.name}
             />
             <span className="user-chip__name">{currentUser.name}</span>
+          </button>
+          <button
+            type="button"
+            className="header-sign-out"
+            onClick={onSignOut}
+          >
+            Đăng xuất
           </button>
         </div>
       </div>
