@@ -1,16 +1,17 @@
+// Component gốc quản lý toàn bộ trạng thái, lưu trữ localStorage và điều phối các trang/tính năng của Tết Letters 2027
 import { useEffect, useMemo, useRef, useState } from "react";
-import Header from "./components/Header";
-import CountdownBanner from "./components/CountdownBanner";
-import LeftSidebar from "./components/LeftSidebar";
-import StoriesBar from "./components/StoriesBar";
-import PostComposer from "./components/PostComposer";
-import NewsFeed from "./components/NewsFeed";
-import RightSidebar from "./components/RightSidebar";
-import FortuneAndLixiView from "./components/FortuneAndLixiView";
-import GreetingCardStudio from "./components/GreetingCardStudio";
-import TetDecorations from "./components/TetDecorations";
-import ProfileModal from "./components/ProfileModal";
-import Footer from "./components/Footer";
+import Header from "./components/layout/ThanhDauTrang";
+import CountdownBanner from "./components/layout/BannerDemNguocTet";
+import LeftSidebar from "./components/layout/CotTraiHoSoVaChuDe";
+import StoriesBar from "./components/bang-tin/ThanhKhoanhKhacStories";
+import PostComposer from "./components/bang-tin/KhungSoanBaiViet";
+import NewsFeed from "./components/bang-tin/DanhSachBangTin";
+import RightSidebar from "./components/layout/CotPhaiTienIchTet";
+import FortuneAndLixiView from "./components/tinh-nang-tet/TrangGieoQueVaLiXi";
+import GreetingCardStudio from "./components/tinh-nang-tet/TrangTaoThiepTet";
+import TetDecorations from "./components/dung-chung/HieuUngHoaPhaoTet";
+import ProfileModal from "./components/dung-chung/HopThoaiSuaHoSo";
+import Footer from "./components/layout/ChanTrang";
 import {
   AVATAR_BY_AUTHOR,
   CATEGORIES,
@@ -19,8 +20,9 @@ import {
   INITIAL_POSTS,
   STORIES,
   SUGGESTED_FRIENDS,
-} from "./data/tetData";
+} from "./data/duLieuTet2027";
 
+// Khóa lưu trạng thái ứng dụng trên localStorage và cấu hình mặc định của người dùng / Ví Lộc
 const STORAGE_KEY = "tet-letters-2027-state-v1";
 
 const DEFAULT_USER = {
@@ -36,6 +38,7 @@ const DEFAULT_USER = {
 const LIXI_AMOUNTS = [68000, 88000, 128000, 168000, 202700, 268000];
 const DEFAULT_WALLET_BALANCE = 2027000;
 
+// Chuẩn hóa thông tin người dùng đọc từ localStorage và bổ sung avatar mặc định nếu chưa bị xóa
 function hydrateUser(savedUser) {
   if (!savedUser) return DEFAULT_USER;
   const fixedText = savedUser.avatarText === "B2" ? "BX" : savedUser.avatarText;
@@ -52,6 +55,7 @@ function hydrateUser(savedUser) {
   };
 }
 
+// Chuẩn hóa danh sách bài viết và bình luận từ localStorage (đồng bộ avatar, bài nổi bật)
 function hydratePosts(savedPosts, user) {
   if (!Array.isArray(savedPosts)) return INITIAL_POSTS;
   return savedPosts.map((post) => {
@@ -84,6 +88,7 @@ function hydratePosts(savedPosts, user) {
   });
 }
 
+// Chuẩn hóa danh sách bạn bè gợi ý và gắn lại avatar theo tên tác giả
 function hydrateFriends(savedFriends) {
   if (!Array.isArray(savedFriends)) return SUGGESTED_FRIENDS;
   return savedFriends.map((f) => ({
@@ -92,6 +97,7 @@ function hydrateFriends(savedFriends) {
   }));
 }
 
+// Đọc trạng thái đã lưu từ localStorage, trả về null nếu chưa có hoặc JSON lỗi
 function loadSavedState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -105,6 +111,7 @@ function loadSavedState() {
 function App() {
   const saved = useMemo(() => loadSavedState(), []);
 
+  // Trạng thái dữ liệu chính (khởi tạo từ localStorage nếu có)
   const [currentUser, setCurrentUser] = useState(() => hydrateUser(saved?.currentUser));
   const [posts, setPosts] = useState(() =>
     hydratePosts(saved?.posts, hydrateUser(saved?.currentUser))
@@ -115,10 +122,13 @@ function App() {
   const [lixiHistory, setLixiHistory] = useState(() => saved?.lixiHistory || []);
   const [friends, setFriends] = useState(() => hydrateFriends(saved?.friends));
 
+  // Trạng thái giao diện, bộ lọc và hộp thoại
   const [activeTab, setActiveTab] = useState("feed");
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
+  const [showComposer, setShowComposer] = useState(false);
+  const [likedOnly, setLikedOnly] = useState(false);
   const [showPetals, setShowPetals] = useState(true);
   const [burstKey, setBurstKey] = useState(0);
   const [drawnFortune, setDrawnFortune] = useState(null);
@@ -130,6 +140,11 @@ function App() {
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
+    if (showComposer) composerRef.current?.focus();
+  }, [showComposer]);
+
+  // Tự động lưu bài viết, hồ sơ, Ví Lộc và bạn bè vào localStorage khi có thay đổi
+  useEffect(() => {
     try {
       localStorage.setItem(
         STORAGE_KEY,
@@ -140,26 +155,31 @@ function App() {
     }
   }, [posts, currentUser, walletBalance, lixiHistory, friends]);
 
+  // Cập nhật tiêu đề tab trình duyệt theo số lượng bài viết hiện có
   useEffect(() => {
     document.title = `Tết Letters 2027 · ${posts.length} bài viết Xuân Đinh Mùi`;
   }, [posts.length]);
 
+  // Dọn bộ đếm thời gian thông báo toast khi component bị hủy
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     };
   }, []);
 
+  // Hiển thị thông báo toast ngắn hạn ở góc màn hình (tự ẩn sau 3.2 giây)
   function notify(message) {
     setToast(message);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => setToast(""), 3200);
   }
 
+  // Kích hoạt hiệu ứng pháo hoa/bắn hạt chúc mừng
   function triggerBurst() {
     setBurstKey((prev) => prev + 1);
   }
 
+  // Tạo bài viết mới, thêm lên đầu bảng tin và chuyển về tab Bảng tin
   function handleCreatePost({
     content,
     category = "wishes",
@@ -197,6 +217,7 @@ function App() {
     notify("🏮 Đã đăng bài viết đón Xuân Đinh Mùi 2027!");
   }
 
+  // Thả hoặc đổi/hủy biểu cảm trên bài viết (mỗi người chọn 1 biểu cảm mỗi bài)
   function handleReact(postId, reactionKey) {
     setPosts((prev) =>
       prev.map((post) => {
@@ -218,6 +239,7 @@ function App() {
     );
   }
 
+  // Trừ 20.270đ từ Ví Lộc để mừng tuổi cho bài viết và ghi lại nhật ký Lì Xì
   function handleGiftLixi(postId) {
     const giftAmount = 20270;
     if (walletBalance < giftAmount) {
@@ -250,6 +272,7 @@ function App() {
     notify(`🧧 Đã gửi lì xì lộc 20.270đ tới ${targetPost?.author || "bạn bè"}!`);
   }
 
+  // Thêm bình luận mới của người dùng hiện tại vào bài viết
   function handleAddComment(postId, text) {
     const newComment = {
       id: `cmt-${Date.now()}`,
@@ -271,6 +294,7 @@ function App() {
     notify("💬 Đã gửi bình luận chúc Tết!");
   }
 
+  // Bật/tắt trạng thái lưu bài viết (bookmark)
   function handleToggleBookmark(postId) {
     let isNowSaved = false;
     setPosts((prev) =>
@@ -283,11 +307,13 @@ function App() {
     notify(isNowSaved ? "🔖 Đã lưu vào mục Đã lưu!" : "Đã bỏ lưu bài viết.");
   }
 
+  // Xóa bài viết khỏi bảng tin
   function handleDeletePost(postId) {
     setPosts((prev) => prev.filter((post) => post.id !== postId));
     notify("🗑️ Đã xóa bài viết của bạn.");
   }
 
+  // Lọc bảng tin theo hashtag được chọn (nhấn lại lần nữa để bỏ lọc)
   function handleSelectHashtag(tag) {
     setActiveTab("feed");
     setSearchQuery((prev) =>
@@ -295,6 +321,7 @@ function App() {
     );
   }
 
+  // Sao chép nội dung lời chúc vào clipboard và hiển thị thông báo
   function handleCopyText(text) {
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(text).catch(() => { });
@@ -302,10 +329,12 @@ function App() {
     notify("📋 Đã sao chép lời chúc Tết 2027!");
   }
 
+  // Sao chép nội dung bài viết kèm tên tác giả
   function handleSharePost(post) {
     handleCopyText(`${post.author}: "${post.content}"`);
   }
 
+  // Rút ngẫu nhiên một quẻ Đinh Mùi 2027
   function handleDrawFortune() {
     const randomIndex = Math.floor(Math.random() * FORTUNE_SLIPS.length);
     setDrawnFortune(FORTUNE_SLIPS[randomIndex]);
@@ -313,6 +342,7 @@ function App() {
     notify("🎋 Quẻ Đinh Mùi 2027 đã hiện linh!");
   }
 
+  // Chia sẻ nội dung quẻ vừa rút thành bài viết mới trên bảng tin
   function handlePostFortune() {
     if (!drawnFortune) return;
     handleCreatePost({
@@ -326,6 +356,7 @@ function App() {
     });
   }
 
+  // Bốc bao lì xì ngẫu nhiên để cộng tiền vào Ví Lộc và lưu nhật ký
   function handlePickEnvelope(index, label) {
     const amount = LIXI_AMOUNTS[Math.floor(Math.random() * LIXI_AMOUNTS.length)];
     setOpenedEnvelope({ index, label, amount });
@@ -342,6 +373,7 @@ function App() {
     notify(`🧧 Chúc mừng! Bao "${label}" mang về ${amount.toLocaleString("vi-VN")}đ!`);
   }
 
+  // Đánh dấu đã gửi lời chúc cho bạn bè gợi ý ở thanh bên phải
   function handleSendFriendWish(friendId) {
     const target = friends.find((f) => f.id === friendId);
     setFriends((prev) =>
@@ -350,6 +382,7 @@ function App() {
     notify(`🌸 Đã gửi lời chúc Đinh Mùi 2027 tới ${target?.name || "bạn"}!`);
   }
 
+  // Xóa dữ liệu localStorage và khôi phục toàn bộ trạng thái mẫu ban đầu
   function handleResetDemo() {
     localStorage.removeItem(STORAGE_KEY);
     setPosts(INITIAL_POSTS);
@@ -359,10 +392,13 @@ function App() {
     setFriends(SUGGESTED_FRIENDS);
     setActiveCategory("all");
     setSearchQuery("");
+    setLikedOnly(false);
+    setShowComposer(false);
     setActiveTab("feed");
     notify("🔄 Đã khôi phục dữ liệu mẫu Tết Letters 2027!");
   }
 
+  // Bật/tắt hiệu ứng cánh hoa rơi trên nền trang
   function handleToggleEffects() {
     setShowPetals((prev) => {
       const next = !prev;
@@ -376,6 +412,7 @@ function App() {
     });
   }
 
+  // Tính toán số bài đã lưu, danh sách tab điều hướng và bộ lọc + sắp xếp bài viết
   const savedCount = useMemo(
     () => posts.filter((p) => p.bookmarked).length,
     [posts]
@@ -403,6 +440,7 @@ function App() {
       if (activeTab === "feed" && activeCategory !== "all" && post.category !== activeCategory) {
         return false;
       }
+      if (likedOnly && post.userReaction !== "heart") return false;
       if (!q) return true;
       return (
         post.content.toLowerCase().includes(q) ||
@@ -422,7 +460,7 @@ function App() {
       }
       return (b.createdAt || b.id) - (a.createdAt || a.id);
     });
-  }, [posts, activeTab, activeCategory, searchQuery, sortBy]);
+  }, [posts, activeTab, activeCategory, searchQuery, sortBy, likedOnly]);
 
   return (
     <div className="tet-app">
@@ -451,6 +489,7 @@ function App() {
           onOpenCards={() => setActiveTab("cards")}
         />
 
+        {/* Thanh lọc chủ đề nhanh dành riêng cho màn hình di động */}
         {(activeTab === "feed" || activeTab === "saved") && (
           <>
             <div className="mobile-category-strip" aria-label="Lọc nhanh chủ đề">
@@ -490,14 +529,27 @@ function App() {
                     <StoriesBar
                       stories={STORIES}
                       currentUser={currentUser}
-                      onOpenComposer={() => composerRef.current?.focus()}
+                      onOpenComposer={() => setShowComposer(true)}
                       onNotify={notify}
                     />
-                    <PostComposer
-                      currentUser={currentUser}
-                      onCreatePost={handleCreatePost}
-                      inputRef={composerRef}
-                    />
+                    <button
+                      type="button"
+                      className="btn-primary composer-toggle"
+                      aria-expanded={showComposer}
+                      aria-controls="post-composer"
+                      onClick={() => setShowComposer((visible) => !visible)}
+                    >
+                      {showComposer ? "Đóng biểu mẫu" : "Tạo bài viết"}
+                    </button>
+                    {showComposer && (
+                      <div id="post-composer">
+                        <PostComposer
+                          currentUser={currentUser}
+                          onCreatePost={handleCreatePost}
+                          inputRef={composerRef}
+                        />
+                      </div>
+                    )}
                   </>
                 )}
 
@@ -508,10 +560,13 @@ function App() {
                   onSortChange={setSortBy}
                   activeCategory={activeCategory}
                   searchQuery={searchQuery}
+                  likedOnly={likedOnly}
+                  onLikedOnlyChange={setLikedOnly}
                   onlySaved={activeTab === "saved"}
                   onClearFilters={() => {
                     setActiveCategory("all");
                     setSearchQuery("");
+                    setLikedOnly(false);
                     setActiveTab("feed");
                   }}
                   currentUserName={currentUser.name}
@@ -539,6 +594,7 @@ function App() {
           </>
         )}
 
+        {/* Trang con Lì Xì & Gieo Quẻ */}
         {activeTab === "fortune" && (
           <FortuneAndLixiView
             drawnFortune={drawnFortune}
@@ -551,6 +607,7 @@ function App() {
           />
         )}
 
+        {/* Trang con Xưởng viết Thiệp Tết 2027 */}
         {activeTab === "cards" && (
           <GreetingCardStudio
             currentUser={currentUser}
@@ -570,6 +627,7 @@ function App() {
 
       <Footer onResetDemo={handleResetDemo} />
 
+      {/* Thanh điều hướng dưới cùng trên thiết bị di động */}
       <nav className="mobile-bottom-nav" aria-label="Điều hướng di động">
         {navTabs.map((tab) => (
           <button
@@ -590,6 +648,7 @@ function App() {
         ))}
       </nav>
 
+      {/* Modal chỉnh sửa hồ sơ và đồng bộ thông tin lên các bài viết/bình luận cũ của người dùng */}
       {showProfileModal && (
         <ProfileModal
           user={currentUser}

@@ -1,5 +1,6 @@
+// Thanh đầu trang cố định: logo thương hiệu, thanh tìm kiếm, tab điều hướng, nút hiệu ứng hoa xuân và hồ sơ
 import { useRef, useState } from "react";
-import AvatarBadge from "./AvatarBadge";
+import AvatarBadge from "../dung-chung/AnhDaiDien";
 
 function Header({
   tabs,
@@ -15,11 +16,13 @@ function Header({
   const [searchExpanded, setSearchExpanded] = useState(false);
   const searchInputRef = useRef(null);
 
+  // Mở thanh tìm kiếm trên di động và tự động focus vào ô nhập
   function handleOpenSearch() {
     setSearchExpanded(true);
     setTimeout(() => searchInputRef.current?.focus(), 0);
   }
 
+  // Xóa từ khóa tìm kiếm nếu đang có, ngược lại đóng thanh tìm kiếm mở rộng
   function handleClearOrClose() {
     if (searchQuery) {
       onSearchChange("");

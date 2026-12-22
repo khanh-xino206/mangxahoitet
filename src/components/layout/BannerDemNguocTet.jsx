@@ -1,6 +1,8 @@
+// Banner đếm ngược thời gian thực tới thời khắc Giao thừa / Mùng 1 Tết Đinh Mùi 2027
 import { useEffect, useState } from "react";
-import { TET_2027_TARGET_ISO } from "../data/tetData";
+import { TET_2027_TARGET_ISO } from "../../data/duLieuTet2027";
 
+// Tính toán số ngày, giờ, phút, giây còn lại cho đến mốc Tết 2027
 function computeRemaining() {
   const target = new Date(TET_2027_TARGET_ISO).getTime();
   const diff = target - Date.now();
@@ -14,13 +16,16 @@ function computeRemaining() {
   return { arrived: false, days, hours, minutes, seconds };
 }
 
+// Định dạng số có 2 chữ số (thêm số 0 ở đầu nếu nhỏ hơn 10)
 function pad(n) {
   return String(n).padStart(2, "0");
 }
 
+// Hiển thị đồng hồ đếm ngược và nút chuyển nhanh tới Gieo quẻ / Tạo thiệp
 function CountdownBanner({ onOpenCards, onOpenFortune }) {
   const [timeLeft, setTimeLeft] = useState(computeRemaining);
 
+  // Cập nhật bộ đếm mỗi giây một lần và dọn interval khi component bị hủy
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(computeRemaining());

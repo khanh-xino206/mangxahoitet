@@ -3,6 +3,7 @@ import { useState } from "react";
 /**
  * Renders a circular avatar showing an uploaded image when available,
  * falling back to initials on a colored badge.
+ * (Hiển thị ảnh đại diện dạng tròn; tự động chuyển về chữ viết tắt trên nền màu nếu chưa có ảnh hoặc ảnh lỗi.)
  */
 function AvatarBadge({
   src = "",

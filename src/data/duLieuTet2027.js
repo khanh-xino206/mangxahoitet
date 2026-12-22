@@ -1,9 +1,13 @@
+// Mốc thời gian giao thừa / Mùng 1 Tết Đinh Mùi 2027 (múi giờ +07:00) dùng cho đồng hồ đếm ngược
 export const TET_2027_TARGET_ISO = "2027-02-06T00:00:00+07:00";
 
+// Tạo đường dẫn ảnh trong thư mục public tương thích với cấu hình base của Vite
 const pub = (file) => `${import.meta.env.BASE_URL}${file}`;
 
+// Ảnh đại diện mặc định của người dùng hiện tại
 export const DEFAULT_USER_AVATAR = pub("610665782_122255340938086111_2945126728879689093_n.jpg");
 
+// Ánh xạ tên tác giả sang ảnh đại diện tương ứng
 export const AVATAR_BY_AUTHOR = {
   "Nguyễn Minh Anh": pub("610929226_122255341256086111_8435338924820687205_n.jpg"),
   "Trần Quốc Bảo": pub("606337496_122255341178086111_545563486725544102_n.jpg"),
@@ -15,6 +19,7 @@ export const AVATAR_BY_AUTHOR = {
   "Bùi Ngọc Diệp": pub("605748259_122255340500086111_5441352787166368360_n.jpg"),
 };
 
+// Danh sách chủ đề lọc và phân loại bài viết trên bảng tin
 export const CATEGORIES = [
   { id: "all", label: "Tất cả bảng tin", icon: "🏮" },
   { id: "moments", label: "Khoảnh khắc Tết", icon: "✨" },
@@ -24,6 +29,7 @@ export const CATEGORIES = [
   { id: "fun", label: "Góc Hài Tết", icon: "🎭" },
 ];
 
+// Danh sách tâm trạng Xuân gắn kèm khi đăng bài
 export const MOODS = [
   { id: "lantern", emoji: "🏮", label: "Đón Xuân" },
   { id: "mai", emoji: "🌼", label: "Hoa Mai Vàng" },
@@ -34,12 +40,14 @@ export const MOODS = [
   { id: "goat", emoji: "🐐", label: "Đinh Mùi 2027" },
 ];
 
+// Các mẫu nền thiệp áp dụng cho khung hiển thị bài viết
 export const CARD_THEMES = [
   { id: "classic", label: "Giấy Trắng Thanh Nhã" },
   { id: "crimson", label: "Thiệp Đỏ Son" },
   { id: "gold", label: "Giấy Dó Vàng Mai" },
 ];
 
+// Danh sách tranh minh họa Tết (SVG) có thể đính kèm vào bài viết
 export const ILLUSTRATION_PRESETS = [
   { id: "none", label: "Không kèm tranh" },
   { id: "flower-market", label: "Chợ Hoa Xuân 2027" },
@@ -49,6 +57,7 @@ export const ILLUSTRATION_PRESETS = [
   { id: "fruit-tray", label: "Mâm Ngũ Quả Cát Tường" },
 ];
 
+// Các hashtag nổi bật hiển thị ở thanh bên trái để lọc nhanh bài viết
 export const TRENDING_HASHTAGS = [
   "#TetDinhMui2027",
   "#29ChapVeNha",
@@ -59,6 +68,7 @@ export const TRENDING_HASHTAGS = [
   "#ChucTet2027",
 ];
 
+// Các mốc ngày quan trọng dịp Tết Đinh Mùi 2027 hiển thị ở trang Lì Xì & Quẻ
 export const TET_MILESTONES_2027 = [
   {
     lunar: "23 Tháng Chạp",
@@ -92,6 +102,7 @@ export const TET_MILESTONES_2027 = [
   },
 ];
 
+// Dữ liệu mẫu cho thanh Khoảnh khắc Xuân (Stories)
 export const STORIES = [
   {
     id: "st1",
@@ -160,6 +171,7 @@ export const STORIES = [
   },
 ];
 
+// Danh sách bài viết mẫu khởi tạo bảng tin khi chưa có dữ liệu trong localStorage
 export const INITIAL_POSTS = [
   {
     id: 101,
@@ -318,6 +330,7 @@ export const INITIAL_POSTS = [
   },
 ];
 
+// Bộ quẻ thơ đầu xuân dùng cho tính năng Gieo quẻ Đinh Mùi 2027
 export const FORTUNE_SLIPS = [
   {
     id: "q1",
@@ -377,6 +390,7 @@ export const FORTUNE_SLIPS = [
   },
 ];
 
+// Danh sách bạn bè gợi ý hiển thị ở thanh bên phải để gửi lời chúc nhanh
 export const SUGGESTED_FRIENDS = [
   {
     id: "f1",
@@ -410,6 +424,7 @@ export const SUGGESTED_FRIENDS = [
   },
 ];
 
+// Các mẫu thiết kế phông nền cho Xưởng viết thiệp Tết 2027
 export const GREETING_CARD_TEMPLATES = [
   {
     id: "lacquer-red",
@@ -437,6 +452,7 @@ export const GREETING_CARD_TEMPLATES = [
   },
 ];
 
+// Các mẫu lời chúc gợi ý nhanh khi tạo thiệp chúc Tết
 export const SAMPLE_TET_WISHES = [
   {
     recipient: "Ông Bà & Cha Mẹ",

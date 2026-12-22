@@ -1,4 +1,5 @@
-import { TET_MILESTONES_2027 } from "../data/tetData";
+// Trang Lì Xì & Quẻ: hiển thị khu vực Gieo quẻ đầu xuân, Kho lì xì + Ví Lộc và Lịch các mốc Tết 2027
+import { TET_MILESTONES_2027 } from "../../data/duLieuTet2027";
 
 function FortuneAndLixiView({
   drawnFortune,
@@ -11,6 +12,7 @@ function FortuneAndLixiView({
 }) {
   return (
     <div className="subpage-grid">
+      {/* Khu vực 1: Gieo quẻ đầu xuân và chia sẻ quẻ lên bảng tin */}
       <section className="panel panel--festive">
         <div className="panel-head-row">
           <h2 className="subpage-title">🎋 Gieo Quẻ Đầu Xuân Đinh Mùi 2027</h2>
@@ -48,6 +50,7 @@ function FortuneAndLixiView({
         )}
       </section>
 
+      {/* Khu vực 2: Bốc bao lì xì may mắn, xem số dư Ví Lộc và nhật ký giao dịch */}
       <section className="panel">
         <div className="panel-head-row">
           <h2 className="subpage-title">🧧 Kho Lì Xì May Mắn</h2>
@@ -103,6 +106,7 @@ function FortuneAndLixiView({
         </div>
       </section>
 
+      {/* Khu vực 3: Lịch các mốc ngày quan trọng dịp Tết Đinh Mùi 2027 */}
       <section className="panel subpage-span-2">
         <h2 className="subpage-title">📅 Lịch Các Mốc Quan Trọng Tết Đinh Mùi 2027</h2>
         <div className="milestone-grid">

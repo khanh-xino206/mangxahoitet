@@ -1,10 +1,12 @@
+// Hộp thoại chỉnh sửa hồ sơ cá nhân: đổi tên, quê hương, giới thiệu, màu nền và tải/cắt vuông ảnh đại diện
 import { useRef, useState } from "react";
-import AvatarBadge from "./AvatarBadge";
+import AvatarBadge from "./AnhDaiDien";
 
 const AVATAR_COLORS = ["#9E1B1E", "#B45309", "#15803D", "#BE123C", "#7C2D12", "#0F766E"];
 const AVATAR_SIZE = 256;
 const MAX_RAW_SVG_BYTES = 512 * 1024;
 
+// Tạo chữ viết tắt 2 ký tự từ tên người dùng để hiển thị khi chưa có ảnh đại diện
 function computeInitials(name) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const letterWords = words.filter((w) => /\p{L}/u.test(w[0]));
@@ -17,6 +19,7 @@ function computeInitials(name) {
 /**
  * Center-crops and resizes an uploaded image into a compact square data URL
  * so it persists reliably in localStorage.
+ * (Cắt vuông chính giữa và thu nhỏ ảnh tải lên về kích thước 256x256 để lưu ổn định trong localStorage.)
  */
 function processAvatarFile(file) {
   if (!file.type.startsWith("image/")) {
@@ -96,6 +99,7 @@ function ProfileModal({ user, onClose, onSave }) {
   const fileInputRef = useRef(null);
   const previewInitials = computeInitials(name || "Xuân 2027");
 
+  // Xử lý ảnh đại diện khi người dùng chọn tệp mới
   async function handleAvatarChange(e) {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -115,12 +119,14 @@ function ProfileModal({ user, onClose, onSave }) {
     }
   }
 
+  // Xóa ảnh đại diện hiện tại để quay về hiển thị chữ viết tắt
   function handleRemoveAvatar() {
     setAvatarImage("");
     setUploadError("");
     if (fileInputRef.current) fileInputRef.current.value = "";
   }
 
+  // Lưu thông tin hồ sơ đã cập nhật và đóng modal
   function handleSubmit(e) {
     e.preventDefault();
     const cleanName = name.trim() || "Khách Xuân 2027";

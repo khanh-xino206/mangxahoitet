@@ -1,5 +1,6 @@
-import { CATEGORIES, TRENDING_HASHTAGS } from "../data/tetData";
-import AvatarBadge from "./AvatarBadge";
+// Thanh bên trái: hiển thị thẻ hồ sơ cá nhân, danh sách chủ đề lọc bài và các hashtag xu hướng
+import { CATEGORIES, TRENDING_HASHTAGS } from "../../data/duLieuTet2027";
+import AvatarBadge from "../dung-chung/AnhDaiDien";
 
 function LeftSidebar({
   currentUser,
@@ -12,6 +13,7 @@ function LeftSidebar({
 }) {
   return (
     <aside className="sidebar sidebar--left" aria-label="Hồ sơ và bộ lọc chủ đề">
+      {/* Thẻ thông tin hồ sơ người dùng hiện tại và số lượng bài đã đăng */}
       <section className="panel profile-panel">
         <div className="profile-panel__cover" aria-hidden="true">
           <span>Xuân Đinh Mùi 2027</span>
@@ -49,6 +51,7 @@ function LeftSidebar({
         </div>
       </section>
 
+      {/* Bộ lọc bài viết theo chủ đề ngày Tết */}
       <section className="panel">
         <h3 className="panel-title">🧭 Chủ đề ngày Tết</h3>
         <div className="category-list">
@@ -66,6 +69,7 @@ function LeftSidebar({
         </div>
       </section>
 
+      {/* Danh sách hashtag thịnh hành để lọc nhanh bảng tin */}
       <section className="panel">
         <h3 className="panel-title">🔥 Xu hướng Tết 2027</h3>
         <div className="hashtag-cloud">

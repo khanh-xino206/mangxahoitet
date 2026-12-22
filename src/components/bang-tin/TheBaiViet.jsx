@@ -1,8 +1,10 @@
+// Thẻ hiển thị một bài viết: thông tin tác giả, nội dung gắn hashtag, media, tương tác, mừng tuổi và bình luận
 import { useState } from "react";
-import { CATEGORIES } from "../data/tetData";
-import AvatarBadge from "./AvatarBadge";
-import FestiveIllustration from "./FestiveIllustration";
+import { CATEGORIES } from "../../data/duLieuTet2027";
+import AvatarBadge from "../dung-chung/AnhDaiDien";
+import FestiveIllustration from "../dung-chung/TranhMinhHoaTet";
 
+// Danh sách các loại biểu cảm hỗ trợ trên bài viết
 const REACTION_ITEMS = [
   { key: "heart", emoji: "❤️", label: "Yêu thích" },
   { key: "lixi", emoji: "🧧", label: "Thả Lì Xì" },
@@ -10,16 +12,19 @@ const REACTION_ITEMS = [
   { key: "clap", emoji: "👏", label: "Vỗ tay" },
 ];
 
+// Các câu chúc gợi ý nhanh trong khung bình luận
 const QUICK_COMMENTS = [
   "Chúc mừng năm mới Đinh Mùi 2027! 🧧",
   "Vạn sự như ý, an khang thịnh vượng! 🌸",
   "Đỉnh quá, cho xin vía may mắn nha! ✨",
 ];
 
+// Định dạng số tiền sang đơn vị tiền tệ Việt Nam (đ)
 function formatVnd(amount) {
   return `${amount.toLocaleString("vi-VN")}đ`;
 }
 
+// Tách nội dung bài viết để biến các #hashtag thành nút bấm lọc nhanh
 function renderContentWithHashtags(text, onSelectHashtag) {
   const parts = text.split(/(#[A-Za-z0-9_À-ỹ]+)/g);
   return parts.map((part, idx) => {
@@ -52,6 +57,10 @@ function PostCard({
 }) {
   const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const isLongPost = post.content.length > 120;
+  const visibleContent =
+    expanded || !isLongPost ? post.content : `${post.content.slice(0, 120)}...`;
 
   const categoryInfo = CATEGORIES.find((c) => c.id === post.category);
   const totalReactions =
@@ -62,6 +71,7 @@ function PostCard({
 
   const isOwnPost = post.author === currentUserName;
 
+  // Gửi bình luận mới và tự động mở khung danh sách bình luận
   function handleCommentSubmit(e) {
     e.preventDefault();
     const trimmed = commentText.trim();
@@ -73,6 +83,7 @@ function PostCard({
 
   return (
     <article className={`post-card post-card--${post.cardTheme || "classic"}`}>
+      {/* Phần đầu thẻ: tác giả, tâm trạng, chủ đề, nút lưu và xóa bài (nếu là bài của mình) */}
       <header className="post-card__header">
         <div className="post-card__author-wrap">
           <AvatarBadge
@@ -127,8 +138,18 @@ function PostCard({
 
       <div className="post-card__body">
         <p className="post-card__text">
-          {renderContentWithHashtags(post.content, onSelectHashtag)}
+          {renderContentWithHashtags(visibleContent, onSelectHashtag)}
         </p>
+        {isLongPost && (
+          <button
+            type="button"
+            className="btn-soft-sm post-card__expand"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((isExpanded) => !isExpanded)}
+          >
+            {expanded ? "Thu gọn" : "Xem thêm"}
+          </button>
+        )}
 
         {post.customImage && (
           <div className="post-card__media">
@@ -143,6 +164,7 @@ function PostCard({
         )}
       </div>
 
+      {/* Thống kê lượt tương tác, tổng tiền lì xì nhận được và số bình luận */}
       <div className="post-card__stats">
         <span>✨ {totalReactions} lượt tương tác</span>
         <div className="post-card__stats-right">
@@ -157,6 +179,7 @@ function PostCard({
         </div>
       </div>
 
+      {/* Thanh hành động: thả cảm xúc, mừng tuổi 20.270đ, mở bình luận và sao chép lời chúc */}
       <div className="post-card__actions">
         <div className="reaction-group">
           {REACTION_ITEMS.map((item) => {
@@ -202,6 +225,7 @@ function PostCard({
         </div>
       </div>
 
+      {/* Khung bình luận có thể đóng/mở kèm gợi ý câu chúc nhanh */}
       {showComments && (
         <div className="comments-box">
           {post.comments.length > 0 ? (

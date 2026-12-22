@@ -1,3 +1,4 @@
+// Component vẽ tranh minh họa ngày Tết bằng SVG theo mã chủ đề (chợ hoa, bánh chưng, pháo hoa, ông đồ, mâm ngũ quả)
 function FestiveIllustration({ type, compact = false }) {
   if (!type || type === "none") return null;
 

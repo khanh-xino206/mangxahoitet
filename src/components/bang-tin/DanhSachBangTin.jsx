@@ -1,4 +1,5 @@
-import PostCard from "./PostCard";
+// Khu vực bảng tin: thanh tiêu đề + sắp xếp, thanh trạng thái bộ lọc và danh sách thẻ bài viết
+import PostCard from "./TheBaiViet";
 
 function NewsFeed({
   posts,
@@ -7,6 +8,8 @@ function NewsFeed({
   onSortChange,
   activeCategory,
   searchQuery,
+  likedOnly,
+  onLikedOnlyChange,
   onlySaved,
   onClearFilters,
   currentUserName,
@@ -18,10 +21,12 @@ function NewsFeed({
   onSelectHashtag,
   onSharePost,
 }) {
-  const hasFilter = activeCategory !== "all" || searchQuery.trim() !== "" || onlySaved;
+  const hasFilter =
+    activeCategory !== "all" || searchQuery.trim() !== "" || likedOnly || onlySaved;
 
   return (
     <section className="feed-section" aria-label="Bảng tin Tết 2027">
+      {/* Thanh công cụ hiển thị số lượng bài viết và tùy chọn sắp xếp (mới nhất / tương tác / lì xì) */}
       <div className="feed-toolbar">
         <div className="feed-toolbar__title">
           <h2>
@@ -41,15 +46,25 @@ function NewsFeed({
               <option value="lixi">Nhiều Lì Xì nhất</option>
             </select>
           </label>
+          <label className="liked-filter">
+            <input
+              type="checkbox"
+              checked={likedOnly}
+              onChange={(e) => onLikedOnlyChange(e.target.checked)}
+            />
+            Chỉ xem bài đã thích
+          </label>
         </div>
       </div>
 
+      {/* Hiển thị các bộ lọc đang áp dụng kèm nút xóa nhanh bộ lọc */}
       {hasFilter && (
         <div className="active-filter-bar">
           <span>
             Đang lọc:
             {onlySaved && <strong> Đã lưu</strong>}
             {activeCategory !== "all" && <strong> Chủ đề ({activeCategory})</strong>}
+            {likedOnly && <strong> Đã thích</strong>}
             {searchQuery.trim() && <strong> “{searchQuery.trim()}”</strong>}
           </span>
           <button type="button" className="link-btn" onClick={onClearFilters}>
@@ -58,6 +73,7 @@ function NewsFeed({
         </div>
       )}
 
+      {/* Trạng thái rỗng khi không có bài viết khớp hoặc danh sách bài viết */}
       {posts.length === 0 ? (
         <div className="empty-state">
           <div className="empty-state__icon">🏮</div>
@@ -65,7 +81,8 @@ function NewsFeed({
           <p>
             Hãy thử đổi từ khóa tìm kiếm, chọn chủ đề khác hoặc viết bài chúc Tết 2027 đầu tiên!
           </p>
-          {hasFilter && (
+          {/* Hiển thị các bộ lọc đang áp dụng kèm nút xóa nhanh bộ lọc */}
+      {hasFilter && (
             <button type="button" className="btn-primary" onClick={onClearFilters}>
               Xem toàn bộ bảng tin
             </button>

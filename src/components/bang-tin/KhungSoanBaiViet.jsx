@@ -1,12 +1,13 @@
+// Khung soạn bài viết mới: nhập nội dung, gắn hashtag, tùy chọn chủ đề/tâm trạng/thiệp, tải ảnh và xem trước trực tiếp
 import { useRef, useState } from "react";
 import {
   CARD_THEMES,
   CATEGORIES,
   ILLUSTRATION_PRESETS,
   MOODS,
-} from "../data/tetData";
-import AvatarBadge from "./AvatarBadge";
-import FestiveIllustration from "./FestiveIllustration";
+} from "../../data/duLieuTet2027";
+import AvatarBadge from "../dung-chung/AnhDaiDien";
+import FestiveIllustration from "../dung-chung/TranhMinhHoaTet";
 
 const QUICK_TAGS = ["#TetDinhMui2027", "#ChucTet2027", "#29ChapVeNha", "#LiXiOnline"];
 
@@ -23,11 +24,13 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
   const postCategories = CATEGORIES.filter((c) => c.id !== "all");
   const selectedCategory = postCategories.find((c) => c.id === category);
 
+// Chèn nhanh hashtag vào cuối nội dung bài viết
   function handleAppendTag(tag) {
     setContent((prev) => (prev.trim() ? `${prev.trim()} ${tag}` : `${tag} `));
     setExpanded(true);
   }
 
+  // Đọc tệp ảnh tải lên (giới hạn 1.5MB) thành Data URL để đính kèm vào bài viết
   function handleFileChange(e) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -46,6 +49,7 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
     reader.readAsDataURL(file);
   }
 
+  // Xác thực nội dung, gửi dữ liệu bài viết mới lên App và đặt lại form soạn thảo
   function handleSubmit(e) {
     e.preventDefault();
     const trimmed = content.trim();
@@ -91,6 +95,7 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
         />
       </div>
 
+      {/* Tùy chọn mở rộng: gắn hashtag nhanh, chủ đề, tâm trạng, nền thiệp và tranh minh họa */}
       {expanded && (
         <>
           <div className="composer-quick-tags">
@@ -164,6 +169,7 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
         </>
       )}
 
+      {/* Khung xem trước trực tiếp bài viết trước khi đăng */}
       {showLivePreview && (
         <div
           className={`composer-live-preview post-card post-card--${cardTheme}`}

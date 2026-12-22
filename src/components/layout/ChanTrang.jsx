@@ -1,3 +1,4 @@
+// Chân trang hiển thị thông tin bản quyền Tết Letters 2027 và nút khôi phục dữ liệu mẫu
 function Footer({ onResetDemo }) {
   return (
     <footer className="tet-footer">

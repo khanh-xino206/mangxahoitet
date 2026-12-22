@@ -1,3 +1,4 @@
+// Dữ liệu bài viết mẫu cơ bản ban đầu (không dùng trực tiếp trong giao diện Tết 2027 hiện tại)
 export const initialPosts = [
   { id: 1, author: "Nguyễn Minh Anh", time: "08:30", content: "Hôm nay bắt đầu học React!", likes: 4 },
   { id: 2, author: "Trần Quốc Bảo", time: "09:15", content: "Mình vừa tạo Component đầu tiên.", likes: 7 },

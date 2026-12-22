@@ -1,4 +1,5 @@
-import AvatarBadge from "./AvatarBadge";
+// Thanh bên phải: tiện ích gieo quẻ nhanh, bốc bao lì xì 2027 và gửi lời chúc tới bạn bè
+import AvatarBadge from "../dung-chung/AnhDaiDien";
 
 function RightSidebar({
   drawnFortune,
@@ -12,6 +13,7 @@ function RightSidebar({
 }) {
   return (
     <aside className="sidebar sidebar--right" aria-label="Hoạt động Tết tương tác">
+      {/* Tiện ích rút quẻ Đinh Mùi nhanh và chia sẻ lên bảng tin */}
       <section className="panel panel--festive">
         <div className="panel-head-row">
           <h3 className="panel-title">🎋 Gieo Quẻ Đinh Mùi</h3>
@@ -52,6 +54,7 @@ function RightSidebar({
         )}
       </section>
 
+      {/* Khu vực bốc 3 bao lì xì (Phúc/Lộc/Thọ) cộng tiền vào Ví Lộc */}
       <section className="panel">
         <h3 className="panel-title">🧧 Bốc Bao Lì Xì 2027</h3>
         <p className="panel-sub">Chọn một bao đỏ nhận lộc khai xuân vào Ví Lộc!</p>
@@ -78,6 +81,7 @@ function RightSidebar({
         </div>
       </section>
 
+      {/* Danh sách bạn bè đang đón Tết kèm nút gửi lời chúc nhanh */}
       <section className="panel">
         <h3 className="panel-title">🌸 Bạn bè đang đón Tết</h3>
         <ul className="friends-list">

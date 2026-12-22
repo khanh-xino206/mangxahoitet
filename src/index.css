@@ -972,6 +972,29 @@ button {
   gap: 12px;
 }
 
+.composer-toggle {
+  align-self: flex-start;
+}
+
+.feed-toolbar__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.liked-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.liked-filter input {
+  accent-color: var(--crimson);
+}
+
 .composer-card--crimson {
   background: linear-gradient(145deg, #fff5f5, #ffe4e6);
   border-color: #fda4af;
@@ -1329,6 +1352,10 @@ button {
   white-space: pre-line;
   font-size: 14.5px;
   line-height: 1.62;
+}
+
+.post-card__expand {
+  margin: -4px 0 12px;
 }
 
 .inline-hashtag {

@@ -1,12 +1,15 @@
+// Xưởng viết thiệp Tết Đinh Mùi 2027: thiết kế thiệp, xem trước trực tiếp, đăng bài và xuất ảnh PNG bằng Canvas
 import { useState } from "react";
-import { GREETING_CARD_TEMPLATES, SAMPLE_TET_WISHES } from "../data/tetData";
+import { GREETING_CARD_TEMPLATES, SAMPLE_TET_WISHES } from "../../data/duLieuTet2027";
 
+// Bảng màu gradient tương ứng với từng mẫu phông thiệp để vẽ lên Canvas
 const TEMPLATE_GRADIENT_STOPS = {
   "lacquer-red": ["#881317", "#B91C1C", "#7F1D1D"],
   "apricot-gold": ["#FFFBEB", "#FEF3C7", "#FDE68A"],
   "jade-spring": ["#064E3B", "#047857", "#065F46"],
 };
 
+// Tự động ngắt dòng văn bản theo chiều rộng tối đa trên Canvas
 function wrapCanvasText(ctx, text, maxWidth) {
   const paragraphs = text.split("\n");
   const lines = [];
@@ -31,11 +34,13 @@ function wrapCanvasText(ctx, text, maxWidth) {
   return lines;
 }
 
+// Vẽ hình chữ nhật bo góc trên Canvas
 function drawRoundedRect(ctx, x, y, width, height, radius) {
   ctx.beginPath();
   ctx.roundRect(x, y, width, height, radius);
 }
 
+// Kết xuất thiệp chúc Tết ra ảnh PNG (1200px) bằng HTML5 Canvas và kích hoạt tải xuống
 async function exportGreetingCardImage({ template, recipient, wishText, signature }) {
   if (document.fonts?.ready) {
     await document.fonts.ready;
@@ -161,6 +166,7 @@ function GreetingCardStudio({ currentUser, onPublishCard, onCopyText, onNotify }
     GREETING_CARD_TEMPLATES.find((t) => t.id === templateId) ||
     GREETING_CARD_TEMPLATES[0];
 
+  // Đăng thiệp hiện tại thành bài viết mới trên Bảng tin
   function handlePublish() {
     if (!wishText.trim()) return;
     const cardTheme =
@@ -175,6 +181,7 @@ function GreetingCardStudio({ currentUser, onPublishCard, onCopyText, onNotify }
     });
   }
 
+  // Xuất ảnh PNG của thiệp đang thiết kế và thông báo kết quả cho người dùng
   async function handleDownloadCard() {
     setIsExporting(true);
     try {
@@ -194,6 +201,7 @@ function GreetingCardStudio({ currentUser, onPublishCard, onCopyText, onNotify }
 
   return (
     <div className="studio-layout">
+      {/* Cột trái: Biểu mẫu tùy chỉnh mẫu thiệp, người nhận, lời chúc và chữ ký */}
       <section className="panel">
         <h2 className="subpage-title">✉️ Xưởng Viết Thiệp Tết Đinh Mùi 2027</h2>
         <p className="panel-sub">
@@ -295,6 +303,7 @@ function GreetingCardStudio({ currentUser, onPublishCard, onCopyText, onNotify }
         </div>
       </section>
 
+      {/* Cột phải: Khung xem trước trực tiếp tấm thiệp theo thời gian thực */}
       <section className="studio-preview-wrap" aria-label="Xem trước thiệp Tết 2027">
         <div
           className="greeting-card-preview"

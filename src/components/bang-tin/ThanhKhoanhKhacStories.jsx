@@ -1,6 +1,7 @@
+// Thanh Khoảnh khắc Xuân (Stories): hiển thị danh sách tin ngắn và modal xem tự chuyển trang kèm tương tác
 import { useCallback, useEffect, useState } from "react";
-import AvatarBadge from "./AvatarBadge";
-import FestiveIllustration from "./FestiveIllustration";
+import AvatarBadge from "../dung-chung/AnhDaiDien";
+import FestiveIllustration from "../dung-chung/TranhMinhHoaTet";
 
 const STORY_DURATION_MS = 5500;
 const QUICK_STORY_WISHES = [
@@ -19,6 +20,7 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
 
   const activeStory = activeIndex !== null ? stories[activeIndex] : null;
 
+  // Các hàm điều khiển mở, đóng và chuyển qua lại giữa các khoảnh khắc
   const openStory = useCallback((idx) => {
     setActiveIndex(idx);
     setProgress(0);
@@ -70,12 +72,14 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
     return () => clearInterval(timer);
   }, [activeIndex, isPaused]);
 
+  // Tự động chuyển sang khoảnh khắc tiếp theo khi thanh tiến trình đạt 100%
   useEffect(() => {
     if (activeIndex !== null && progress >= 100) {
       goNext();
     }
   }, [activeIndex, progress, goNext]);
 
+  // Hỗ trợ điều khiển modal bằng bàn phím (Esc đóng, mũi tên trái/phải chuyển tin)
   useEffect(() => {
     if (activeIndex === null) return undefined;
     function handleKeyDown(e) {
@@ -87,6 +91,7 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeIndex, closeStory, goNext, goPrev]);
 
+  // Bật/tắt trạng thái thả tim cho khoảnh khắc đang xem
   function handleToggleLike(story) {
     setLikedStories((prev) => {
       const nextLiked = !prev[story.id];
@@ -97,6 +102,7 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
     });
   }
 
+  // Gửi lời chúc nhanh trực tiếp trong modal khoảnh khắc
   function handleSendQuickWish(story, text) {
     const clean = text.trim();
     if (!clean) return;
@@ -112,6 +118,7 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
         <span>{stories.length} câu chuyện mới</span>
       </div>
 
+      {/* Dải thẻ khoảnh khắc nằm ngang (gồm nút tạo bài viết nhanh và các story bạn bè) */}
       <div className="stories-strip">
         <button
           type="button"
@@ -152,6 +159,7 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
         ))}
       </div>
 
+      {/* Modal xem chi tiết khoảnh khắc với thanh tiến trình, tạm dừng và khung gửi lời chúc */}
       {activeStory && (
         <div
           className="modal-backdrop"

@@ -1,3 +1,5 @@
+// Lớp hiệu ứng trang trí ngày Tết: cánh hoa mai/đào rơi và hiệu ứng pháo hoa/bắn hạt khi tương tác
+// Danh sách cánh hoa rơi phân bố ở hai bên lề màn hình
 const PETALS = Array.from({ length: 10 }, (_, idx) => {
   const isLeftEdge = idx % 2 === 0;
   const edgeOffset = 1 + ((idx * 1.7) % 6.5);
@@ -11,6 +13,7 @@ const PETALS = Array.from({ length: 10 }, (_, idx) => {
   };
 });
 
+// Tập hợp các hạt pháo hoa bung tỏa theo góc 360 độ mỗi khi burstKey tăng
 const BURST_PARTICLES = Array.from({ length: 18 }, (_, idx) => {
   const angle = (idx * 20 * Math.PI) / 180;
   const dist = 60 + (idx % 3) * 35;
