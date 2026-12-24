@@ -50,12 +50,12 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
   }
 
   // Xác thực nội dung, gửi dữ liệu bài viết mới lên App và đặt lại form soạn thảo
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const trimmed = content.trim();
     if (!trimmed) return;
 
-    onCreatePost({
+    const succeeded = await onCreatePost({
       content: trimmed,
       category,
       mood,
@@ -63,6 +63,8 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
       illustration: customImage ? "none" : illustration,
       customImage: customImage || "",
     });
+
+    if (!succeeded) return;
 
     setContent("");
     setCustomImage("");

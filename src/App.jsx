@@ -12,6 +12,7 @@ import GreetingCardStudio from "./components/tinh-nang-tet/TrangTaoThiepTet";
 import TetDecorations from "./components/dung-chung/HieuUngHoaPhaoTet";
 import ProfileModal from "./components/dung-chung/HopThoaiSuaHoSo";
 import Footer from "./components/layout/ChanTrang";
+import { getPosts, sendPost } from "./services/postService";
 import {
   AVATAR_BY_AUTHOR,
   CATEGORIES,
@@ -37,30 +38,6 @@ const DEFAULT_USER = {
 
 const LIXI_AMOUNTS = [68000, 88000, 128000, 168000, 202700, 268000];
 const DEFAULT_WALLET_BALANCE = 2027000;
-
-// Chuẩn hóa thông tin người dùng đọc từ localStorage và bổ sung avatar mặc định nếu chưa bị xóa
-function createAuthUserProfile(authUser) {
-  const name =
-    authUser.user_metadata?.full_name?.trim() ||
-    authUser.email?.split("@")[0] ||
-    DEFAULT_USER.name;
-  const emailName = authUser.email?.split("@")[0] || "xuan";
-  const handleName = emailName.toLowerCase().replace(/[^a-z0-9._-]/g, "") || "xuan";
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-
-  return {
-    ...DEFAULT_USER,
-    name,
-    handle: `@${handleName}`,
-    avatarText: initials || DEFAULT_USER.avatarText,
-  };
-}
 
 function hydrateUser(savedUser, fallbackUser = DEFAULT_USER) {
   if (!savedUser) return fallbackUser;
@@ -152,30 +129,19 @@ function loadSavedState(storageKey = STORAGE_KEY) {
   }
 }
 
-function App({ authUser, onSignOut }) {
-  const storageKey = `${STORAGE_KEY}:${authUser.id}`;
-  const authDefaultUser = useMemo(() => createAuthUserProfile(authUser), [authUser]);
-  const savedRecord = useMemo(() => {
-    const accountState = loadSavedState(storageKey);
-    if (accountState) return { state: accountState, isLegacy: false };
-    const legacyState = loadSavedState(STORAGE_KEY);
-    return { state: legacyState, isLegacy: Boolean(legacyState) };
-  }, [storageKey]);
-  const saved = savedRecord.state;
+function App() {
+  const storageKey = STORAGE_KEY;
+  const saved = useMemo(() => loadSavedState(storageKey), [storageKey]);
 
   // Trạng thái dữ liệu chính (khởi tạo từ localStorage nếu có)
   const [currentUser, setCurrentUser] = useState(() =>
-    savedRecord.isLegacy
-      ? authDefaultUser
-      : hydrateUser(saved?.currentUser, authDefaultUser)
+    hydrateUser(saved?.currentUser, DEFAULT_USER)
   );
   const [posts, setPosts] = useState(() =>
     hydratePosts(
       saved?.posts,
-      savedRecord.isLegacy
-        ? authDefaultUser
-        : hydrateUser(saved?.currentUser, authDefaultUser),
-      savedRecord.isLegacy ? saved?.currentUser : null
+      hydrateUser(saved?.currentUser, DEFAULT_USER),
+      null
     )
   );
   const [walletBalance, setWalletBalance] = useState(() =>
@@ -197,6 +163,10 @@ function App({ authUser, onSignOut }) {
   const [openedEnvelope, setOpenedEnvelope] = useState(null);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [toast, setToast] = useState("");
+  const [loadingApi, setLoadingApi] = useState(true);
+  const [apiError, setApiError] = useState("");
+  const [sendingPost, setSendingPost] = useState(false);
+  const [sendError, setSendError] = useState("");
 
   const composerRef = useRef(null);
   const toastTimerRef = useRef(null);
@@ -212,7 +182,6 @@ function App({ authUser, onSignOut }) {
         storageKey,
         JSON.stringify({ posts, currentUser, walletBalance, lixiHistory, friends })
       );
-      if (savedRecord.isLegacy) localStorage.removeItem(STORAGE_KEY);
     } catch (error) {
       notify(
         error instanceof Error
@@ -220,12 +189,36 @@ function App({ authUser, onSignOut }) {
           : "Không thể lưu dữ liệu trên trình duyệt."
       );
     }
-  }, [storageKey, savedRecord.isLegacy, posts, currentUser, walletBalance, lixiHistory, friends]);
+  }, [storageKey, posts, currentUser, walletBalance, lixiHistory, friends]);
 
   // Cập nhật tiêu đề tab trình duyệt theo số lượng bài viết hiện có
   useEffect(() => {
     document.title = `Tết Letters 2027 · ${posts.length} bài viết Xuân Đinh Mùi`;
   }, [posts.length]);
+
+  async function loadApiPosts(signal) {
+    try {
+      setLoadingApi(true);
+      setApiError("");
+      const apiPosts = await getPosts(signal);
+      setPosts((current) => {
+        const withoutApiPosts = current.filter((post) => !String(post.id).startsWith("api-"));
+        return [...withoutApiPosts, ...apiPosts];
+      });
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        setApiError(error instanceof Error ? error.message : "Không tải được bài viết");
+      }
+    } finally {
+      if (!signal?.aborted) setLoadingApi(false);
+    }
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadApiPosts(controller.signal);
+    return () => controller.abort();
+  }, []);
 
   // Dọn bộ đếm thời gian thông báo toast khi component bị hủy
   useEffect(() => {
@@ -247,7 +240,7 @@ function App({ authUser, onSignOut }) {
   }
 
   // Tạo bài viết mới, thêm lên đầu bảng tin và chuyển về tab Bảng tin
-  function handleCreatePost({
+  async function handleCreatePost({
     content,
     category = "wishes",
     mood = "🏮 Đón Xuân",
@@ -255,33 +248,49 @@ function App({ authUser, onSignOut }) {
     illustration = "none",
     customImage = "",
   }) {
-    const newPost = {
-      id: Date.now(),
-      author: currentUser.name,
-      handle: currentUser.handle,
-      avatarText: currentUser.avatarText,
-      avatarBg: currentUser.avatarBg,
-      avatarImage: currentUser.avatarImage || "",
-      location: currentUser.location,
-      time: "Vừa xong",
-      createdAt: Date.now(),
-      category,
-      mood,
-      cardTheme,
-      illustration,
-      customImage,
-      content,
-      reactions: { heart: 1, lixi: 0, flower: 0, clap: 0 },
-      userReaction: "heart",
-      lixiReceived: 0,
-      bookmarked: false,
-      comments: [],
-    };
-    setPosts((prev) => [newPost, ...prev]);
-    setActiveTab("feed");
-    setActiveCategory("all");
-    triggerBurst();
-    notify("🏮 Đã đăng bài viết đón Xuân Đinh Mùi 2027!");
+    try {
+      setSendingPost(true);
+      setSendError("");
+      await sendPost({
+        topic: CATEGORIES.find((item) => item.id === category)?.label || "Chia sẻ",
+        content,
+      });
+      const newPost = {
+        id: `local-${Date.now()}`,
+        author: currentUser.name,
+        handle: currentUser.handle,
+        avatarText: currentUser.avatarText,
+        avatarBg: currentUser.avatarBg,
+        avatarImage: currentUser.avatarImage || "",
+        location: currentUser.location,
+        time: "Vừa xong",
+        createdAt: Date.now(),
+        category,
+        mood,
+        cardTheme,
+        illustration,
+        customImage,
+        content,
+        reactions: { heart: 1, lixi: 0, flower: 0, clap: 0 },
+        userReaction: "heart",
+        lixiReceived: 0,
+        bookmarked: false,
+        comments: [],
+      };
+      setPosts((prev) => [newPost, ...prev]);
+      setActiveTab("feed");
+      setActiveCategory("all");
+      triggerBurst();
+      notify("🏮 Đã đăng bài viết đón Xuân Đinh Mùi 2027!");
+      return true;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Gửi bài viết thất bại";
+      setSendError(message);
+      notify(message);
+      return false;
+    } finally {
+      setSendingPost(false);
+    }
   }
 
   // Thả hoặc đổi/hủy biểu cảm trên bài viết (mỗi người chọn 1 biểu cảm mỗi bài)
@@ -453,7 +462,7 @@ function App({ authUser, onSignOut }) {
   function handleResetDemo() {
     localStorage.removeItem(storageKey);
     setPosts(INITIAL_POSTS);
-    setCurrentUser(authDefaultUser);
+    setCurrentUser(DEFAULT_USER);
     setWalletBalance(DEFAULT_WALLET_BALANCE);
     setLixiHistory([]);
     setFriends(SUGGESTED_FRIENDS);
@@ -548,7 +557,6 @@ function App({ authUser, onSignOut }) {
         onToggleEffects={handleToggleEffects}
         currentUser={currentUser}
         onOpenProfileModal={() => setShowProfileModal(true)}
-        onSignOut={onSignOut}
       />
 
       <main className="tet-main">
@@ -618,7 +626,25 @@ function App({ authUser, onSignOut }) {
                         />
                       </div>
                     )}
+                    {sendingPost && <p className="api-status api-status--loading" role="status">Đang gửi bài viết...</p>}
+                    {sendError && <p className="api-status api-status--error" role="alert">{sendError}</p>}
                   </>
+                )}
+
+                <div className="api-feed-status">
+                  <span>
+                    API: {posts.filter((post) => String(post.id).startsWith("api-")).length} bài ·
+                    Cục bộ: {posts.filter((post) => String(post.id).startsWith("local-")).length} bài
+                  </span>
+                  <button type="button" onClick={() => loadApiPosts()} disabled={loadingApi}>
+                    {loadingApi ? "Đang tải lại..." : "Tải lại từ API"}
+                  </button>
+                </div>
+                {loadingApi && <p className="api-status api-status--loading" role="status">Đang tải bài viết từ API...</p>}
+                {apiError && (
+                  <p className="api-status api-status--error" role="alert">
+                    {apiError}. Đang dùng dữ liệu mẫu.
+                  </p>
                 )}
 
                 <NewsFeed
