@@ -22,6 +22,7 @@ import {
   STORIES,
   SUGGESTED_FRIENDS,
 } from "./data/duLieuTet2027";
+import MapView from "./components/MapView";
 
 // Khóa lưu trạng thái ứng dụng trên localStorage và cấu hình mặc định của người dùng / Ví Lộc
 const STORAGE_KEY = "tet-letters-2027-state-v1";
@@ -143,6 +144,8 @@ function App() {
       hydrateUser(saved?.currentUser, DEFAULT_USER),
       null
     )
+
+    
   );
   const [walletBalance, setWalletBalance] = useState(() =>
     typeof saved?.walletBalance === "number" ? saved.walletBalance : DEFAULT_WALLET_BALANCE
@@ -156,6 +159,8 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [showComposer, setShowComposer] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState(null);
   const [likedOnly, setLikedOnly] = useState(false);
   const [showPetals, setShowPetals] = useState(true);
   const [burstKey, setBurstKey] = useState(0);
@@ -617,6 +622,26 @@ function App() {
                     >
                       {showComposer ? "Đóng biểu mẫu" : "Tạo bài viết"}
                     </button>
+                    <button
+                      type="button"
+                      className="btn-primary composer-toggle"
+                      onClick={() => setShowMap((visible) => !visible)}
+                    >
+                      {showMap ? "Ẩn bản đồ" : "Hiện bản đồ"}
+                    </button>
+                    {showMap && (
+                      <section className="map-panel">
+                        <h2>Bản đồ cộng đồng Letters Social Mini</h2>
+                        <MapView onLocationChange={setSelectedLocation} />
+                        {selectedLocation ? (
+                          <p>
+                            Đã chọn: {selectedLocation.lat.toFixed(5)}, {selectedLocation.lng.toFixed(5)}
+                          </p>
+                        ) : (
+                          <p>Nhấn vào bản đồ để chọn vị trí.</p>
+                        )}
+                      </section>
+                    )}
                     {showComposer && (
                       <div id="post-composer">
                         <PostComposer

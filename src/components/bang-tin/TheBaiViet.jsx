@@ -153,7 +153,10 @@ function PostCard({
 
         {post.customImage && (
           <div className="post-card__media">
-            <img src={post.customImage} alt={`Ảnh bài viết của ${post.author}`} />
+            <img
+              src={post.customImage}
+              alt={post.imageAlt || `Ảnh bài viết của ${post.author}`}
+            />
           </div>
         )}
 

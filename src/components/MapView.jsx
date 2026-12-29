@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import * as mapboxgl from 'mapbox-gl/esm';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
+import '@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css';
 
 const HCM = [106.7009, 10.7769]; // [longitude, latitude]
 
@@ -21,16 +23,34 @@ function MapView({ onLocationChange }) {
     const map = new mapboxgl.Map({
       accessToken: token,
       container: containerRef.current,
-      style: 'mapbox://styles/mapbox/streets-v12',
+      style: 'mapbox://styles/khanh-xino206/cbizaqrcojns8kpnw686ehua5',
       center: HCM,
       zoom: 11
     });
     mapRef.current = map;
     map.addControl(new mapboxgl.NavigationControl());
 
+    function reportMapError(event) {
+      console.error('Mapbox error:', event.error);
+    }
+    map.on('error', reportMapError);
+
     const marker = new mapboxgl.Marker({ color: '#e63946' })
       .setLngLat(HCM).addTo(map);
     markerRef.current = marker;
+
+    const geocoder = new MapboxGeocoder({
+      accessToken: token,
+      mapboxgl,
+      marker: false,
+      placeholder: 'Tìm địa điểm...'
+    });
+    map.addControl(geocoder, 'top-left');
+    geocoder.on('result', event => {
+      const [lng, lat] = event.result.center;
+      marker.setLngLat([lng, lat]);
+      callbackRef.current?.({ lng, lat });
+    });
 
     function selectPoint(event) {
       const { lng, lat } = event.lngLat;
@@ -40,6 +60,7 @@ function MapView({ onLocationChange }) {
     map.on('click', selectPoint);
 
     return () => {
+      map.off('error', reportMapError);
       map.off('click', selectPoint);
       marker.remove();
       map.remove();
