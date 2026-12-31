@@ -2826,10 +2826,179 @@ button {
   margin: 0;
 }
 
-/* ===== Thiết kế Bản đồ phong cách Tết Đinh Mùi 2027 ===== */
+/* ===== Thiết kế Bản đồ thu nhỏ & phóng to phong cách Tết Đinh Mùi 2027 ===== */
 .tet-footer__map-section {
   max-width: 1320px;
-  margin: 0 auto 20px;
+  margin: 0 auto 16px;
+}
+
+.tet-map-compact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border: 2px solid #d97706;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(253, 224, 71, 0.16), transparent 42%),
+    linear-gradient(100deg, #690c0f 0%, #9e1b1e 55%, #7f1115 100%);
+  color: #fffbeb;
+  box-shadow:
+    0 10px 24px rgba(122, 17, 20, 0.16),
+    0 0 0 2px rgba(253, 230, 138, 0.4);
+}
+
+.tet-map-compact-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tet-map-compact-card__info h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: #fef3c7;
+  text-shadow: 0 1px 4px rgba(69, 10, 10, 0.45);
+}
+
+.tet-map-compact-card__desc {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(254, 243, 199, 0.9);
+  line-height: 1.45;
+}
+
+.tet-map-compact-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.tet-map-coord-pill--compact {
+  padding: 4px 11px;
+  font-size: 12px;
+}
+
+.tet-map-coord-pill--compact-idle {
+  padding: 4px 11px;
+  font-size: 12px;
+  background: rgba(255, 251, 235, 0.16);
+  border-color: rgba(253, 224, 71, 0.52);
+  color: #fef3c7;
+  box-shadow: none;
+}
+
+.tet-map-compact-hint {
+  font-size: 12px;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.tet-map-mini-trigger {
+  position: relative;
+  flex: 0 0 320px;
+  height: 140px;
+  padding: 0;
+  border-radius: 14px;
+  border: 2px solid #fde047;
+  background: #f5e6cf;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tet-map-mini-trigger:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.tet-map-mini-frame {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tet-map-mini-frame .map-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.tet-map-mini-frame .mapboxgl-canvas {
+  filter: sepia(0.28) saturate(1.16) hue-rotate(-10deg) brightness(1.01) contrast(1.04);
+}
+
+.tet-map-mini-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 8px;
+  background: linear-gradient(180deg, transparent 48%, rgba(69, 10, 10, 0.42) 100%);
+  transition: background 0.2s ease;
+}
+
+.tet-map-mini-trigger:hover .tet-map-mini-overlay {
+  background: rgba(69, 10, 10, 0.28);
+  align-items: center;
+  justify-content: center;
+}
+
+.tet-map-mini-overlay span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+  border: 1.5px solid #d97706;
+  color: #7a1114;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Modal phóng to bản đồ */
+.tet-map-modal-backdrop {
+  padding: 18px;
+  z-index: 85;
+}
+
+.tet-map-modal {
+  width: min(1040px, 95vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.tet-map-modal__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tet-map-modal__close {
+  background: rgba(255, 251, 235, 0.16);
+  color: #fef3c7;
+  border: 1.5px solid rgba(253, 224, 71, 0.6);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.tet-map-modal__close:hover {
+  background: #fde68a;
+  color: #7a1114;
+}
+
+.tet-map-modal__frame .map-container {
+  height: min(62vh, 520px) !important;
 }
 
 .tet-map-card {
@@ -3002,10 +3171,10 @@ button {
   filter: drop-shadow(0 4px 10px rgba(158, 27, 30, 0.55));
 }
 
-/* Tùy biến ô tìm kiếm Mapbox Geocoder theo phong cách Tết */
+/* Tùy biến ô tìm kiếm Mapbox Geocoder theo phong cách Tết (né họa tiết góc trái) */
 .tet-map-frame .mapboxgl-ctrl-top-left {
   top: 12px;
-  left: 24px;
+  left: 36px;
 }
 
 .tet-map-frame .mapboxgl-ctrl-geocoder,
@@ -3057,10 +3226,10 @@ button {
   color: #7a1114 !important;
 }
 
-/* Tùy biến cụm nút zoom +/-/la bàn */
+/* Tùy biến cụm nút zoom +/-/la bàn (né họa tiết góc phải) */
 .tet-map-frame .mapboxgl-ctrl-top-right {
   top: 12px;
-  right: 24px;
+  right: 36px;
 }
 
 .tet-map-frame .mapboxgl-ctrl-group,
@@ -3273,6 +3442,23 @@ button {
 }
 
 @media (max-width: 680px) {
+  .tet-map-compact-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .tet-map-mini-trigger {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 150px;
+  }
+
+  .tet-map-modal__frame .map-container {
+    height: 55vh !important;
+  }
+
   .tet-map-card {
     border-radius: 16px;
   }
