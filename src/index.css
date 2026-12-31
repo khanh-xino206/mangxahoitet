@@ -2815,15 +2815,44 @@ button {
 .tet-footer__inner {
   max-width: 1320px;
   margin: 0 auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px 18px;
 }
 
 .tet-footer__inner p {
   margin: 0;
+}
+
+.tet-footer__author {
+  text-align: left;
+  white-space: nowrap;
+  color: var(--crimson-deep);
+}
+
+.tet-footer__wish {
+  text-align: center;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .tet-footer__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .tet-footer__author,
+  .tet-footer__wish {
+    text-align: center;
+    white-space: normal;
+  }
+
+  .tet-footer__actions {
+    justify-content: center;
+  }
 }
 
 /* ===== Thiết kế Bản đồ thu nhỏ & phóng to phong cách Tết Đinh Mùi 2027 ===== */

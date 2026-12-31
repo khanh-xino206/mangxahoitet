@@ -131,11 +131,13 @@ function Footer({ onResetDemo, onChooseLocation }) {
       )}
 
       <div className="tet-footer__inner">
-        <p>
-          🏮 <strong>Tết Letters 2027</strong> · Cộng đồng kết nối Xuân Đinh Mùi (Mùng 1: 06/02/2027)
+        <p className="tet-footer__author">
+          🏮 <strong>Tác giả:</strong> Lê Nam Khánh
+        </p>
+        <p className="tet-footer__wish">
+          <strong>Lời chúc của tác giả:</strong> Chúc mừng năm mới 2027! Mong cả nhà 12 tháng bình an, 52 tuần may mắn, 365 ngày vui vẻ
         </p>
         <div className="tet-footer__actions">
-          <span>Chúc mừng năm mới An Khang · Thịnh Vượng</span>
           <button type="button" className="link-btn" onClick={onResetDemo}>
             Khôi phục dữ liệu mẫu
           </button>
