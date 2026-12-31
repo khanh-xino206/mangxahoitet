@@ -1,4 +1,6 @@
 // Thanh bên phải: tiện ích gieo quẻ nhanh, bốc bao lì xì 2027 và gửi lời chúc tới bạn bè
+import { Link } from "react-router-dom";
+import { getProfileHandleByName, getProfileSlug } from "../../data/duLieuTet2027";
 import AvatarBadge from "../dung-chung/AnhDaiDien";
 
 function RightSidebar({
@@ -85,30 +87,38 @@ function RightSidebar({
       <section className="panel">
         <h3 className="panel-title">🌸 Bạn bè đang đón Tết</h3>
         <ul className="friends-list">
-          {friends.map((f) => (
-            <li key={f.id} className="friend-item">
-              <div className="friend-item__left">
-                <AvatarBadge
-                  src={f.avatarImage}
-                  text={f.avatarText}
-                  bg={f.avatarBg}
-                  alt={f.name}
-                />
-                <div>
-                  <strong>{f.name}</strong>
-                  <small>{f.location} · {f.status}</small>
-                </div>
-              </div>
-              <button
-                type="button"
-                className={`btn-soft-sm ${f.sentWish ? "btn-soft-sm--done" : ""}`}
-                disabled={f.sentWish}
-                onClick={() => onSendFriendWish(f.id)}
-              >
-                {f.sentWish ? "Đã chúc ✓" : "Gửi lời chúc"}
-              </button>
-            </li>
-          ))}
+          {friends.map((f) => {
+            const friendHandle = f.handle || getProfileHandleByName(f.name);
+            const friendPath = friendHandle ? `/profile/${getProfileSlug(friendHandle)}` : "/profile";
+            return (
+              <li key={f.id} className="friend-item">
+                <Link
+                  to={friendPath}
+                  className="friend-item__left author-profile-link"
+                  title={`Xem trang cá nhân của ${f.name}`}
+                >
+                  <AvatarBadge
+                    src={f.avatarImage}
+                    text={f.avatarText}
+                    bg={f.avatarBg}
+                    alt={f.name}
+                  />
+                  <div>
+                    <strong>{f.name}</strong>
+                    <small>{f.location} · {f.status}</small>
+                  </div>
+                </Link>
+                <button
+                  type="button"
+                  className={`btn-soft-sm ${f.sentWish ? "btn-soft-sm--done" : ""}`}
+                  disabled={f.sentWish}
+                  onClick={() => onSendFriendWish(f.id)}
+                >
+                  {f.sentWish ? "Đã chúc ✓" : "Gửi lời chúc"}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </aside>

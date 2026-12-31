@@ -1,6 +1,11 @@
 // Thẻ hiển thị một bài viết: thông tin tác giả, nội dung gắn hashtag, media, tương tác, mừng tuổi và bình luận
 import { useState } from "react";
-import { CATEGORIES } from "../../data/duLieuTet2027";
+import { Link } from "react-router-dom";
+import {
+  CATEGORIES,
+  getProfileHandleByName,
+  getProfileSlug,
+} from "../../data/duLieuTet2027";
 import AvatarBadge from "../dung-chung/AnhDaiDien";
 import FestiveIllustration from "../dung-chung/TranhMinhHoaTet";
 
@@ -70,6 +75,8 @@ function PostCard({
     post.reactions.clap;
 
   const isOwnPost = post.author === currentUserName;
+  const authorHandle = post.handle || getProfileHandleByName(post.author);
+  const authorProfilePath = authorHandle ? `/profile/${getProfileSlug(authorHandle)}` : "/profile";
 
   // Gửi bình luận mới và tự động mở khung danh sách bình luận
   function handleCommentSubmit(e) {
@@ -86,21 +93,35 @@ function PostCard({
       {/* Phần đầu thẻ: tác giả, tâm trạng, chủ đề, nút lưu và xóa bài (nếu là bài của mình) */}
       <header className="post-card__header">
         <div className="post-card__author-wrap">
-          <AvatarBadge
-            src={post.avatarImage}
-            text={post.avatarText}
-            bg={post.avatarBg}
-            alt={post.author}
-            className="avatar-badge avatar-badge--lg"
-          />
+          <Link
+            to={authorProfilePath}
+            className="author-profile-link author-profile-link--avatar"
+            title={`Xem trang cá nhân của ${post.author}`}
+          >
+            <AvatarBadge
+              src={post.avatarImage}
+              text={post.avatarText}
+              bg={post.avatarBg}
+              alt={post.author}
+              className="avatar-badge avatar-badge--lg"
+            />
+          </Link>
           <div>
             <div className="post-card__author-line">
-              <strong>{post.author}</strong>
+              <Link
+                to={authorProfilePath}
+                className="author-profile-link"
+                title={`Xem trang cá nhân của ${post.author}`}
+              >
+                <strong>{post.author}</strong>
+              </Link>
               {post.featured && <span className="featured-pill">🔥 Nổi bật</span>}
               {post.mood && <span className="mood-pill">{post.mood}</span>}
             </div>
             <div className="post-card__meta">
-              <span>{post.handle}</span>
+              <Link to={authorProfilePath} className="author-handle-link">
+                {post.handle}
+              </Link>
               <span>·</span>
               <span>📍 {post.location}</span>
               <span>·</span>
@@ -233,24 +254,36 @@ function PostCard({
         <div className="comments-box">
           {post.comments.length > 0 ? (
             <ul className="comments-list">
-              {post.comments.map((cmt) => (
-                <li key={cmt.id} className="comment-item">
-                  <AvatarBadge
-                    src={cmt.avatarImage}
-                    text={cmt.avatarText}
-                    bg={cmt.avatarBg}
-                    alt={cmt.author}
-                    className="avatar-badge avatar-badge--sm"
-                  />
-                  <div className="comment-item__bubble">
-                    <div className="comment-item__head">
-                      <strong>{cmt.author}</strong>
-                      <span>{cmt.time}</span>
+              {post.comments.map((cmt) => {
+                const cmtHandle = cmt.handle || getProfileHandleByName(cmt.author);
+                const cmtPath = cmtHandle ? `/profile/${getProfileSlug(cmtHandle)}` : "/profile";
+                return (
+                  <li key={cmt.id} className="comment-item">
+                    <Link
+                      to={cmtPath}
+                      className="author-profile-link author-profile-link--avatar"
+                      title={`Xem trang cá nhân của ${cmt.author}`}
+                    >
+                      <AvatarBadge
+                        src={cmt.avatarImage}
+                        text={cmt.avatarText}
+                        bg={cmt.avatarBg}
+                        alt={cmt.author}
+                        className="avatar-badge avatar-badge--sm"
+                      />
+                    </Link>
+                    <div className="comment-item__bubble">
+                      <div className="comment-item__head">
+                        <Link to={cmtPath} className="author-profile-link">
+                          <strong>{cmt.author}</strong>
+                        </Link>
+                        <span>{cmt.time}</span>
+                      </div>
+                      <p>{cmt.text}</p>
                     </div>
-                    <p>{cmt.text}</p>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           ) : (
             <p className="comments-empty">Chưa có bình luận nào. Hãy mở hàng lời chúc đầu tiên nhé! 🌸</p>

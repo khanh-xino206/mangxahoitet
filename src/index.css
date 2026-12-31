@@ -560,98 +560,178 @@ button {
   }
 }
 
-/* ===== Header ===== */
+/* ===== Header cách điệu Tết Đinh Mùi 2027 ===== */
 .tet-header {
   position: sticky;
   top: 0;
-  z-index: 30;
-  background: linear-gradient(90deg, var(--crimson-deep), var(--crimson), #b31d22);
+  z-index: 40;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(253, 224, 71, 0.2), transparent 36%),
+    radial-gradient(circle at 85% 0%, rgba(251, 146, 60, 0.22), transparent 34%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 237, 213, 0.035) 0px,
+      rgba(255, 237, 213, 0.035) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(95deg, #690c0f 0%, #9e1b1e 42%, #b91c1c 62%, #760e12 100%);
   color: #fffbeb;
-  border-bottom: 2px solid rgba(253, 230, 138, 0.45);
-  box-shadow: 0 6px 20px rgba(122, 17, 20, 0.22);
+  box-shadow: 0 8px 26px rgba(105, 12, 15, 0.3);
+  overflow: visible;
+}
+
+.tet-header__gold-trim {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #b45309 0%,
+    #fde047 22%,
+    #f59e0b 50%,
+    #fef08a 78%,
+    #b45309 100%
+  );
+  box-shadow: 0 1px 10px rgba(251, 191, 36, 0.45);
+}
+
+.tet-header__ornament {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  transform-origin: top center;
+  animation: lantern-sway 4.6s ease-in-out infinite;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+  z-index: 2;
+}
+
+.tet-header__ornament--left {
+  left: 10px;
+}
+
+.tet-header__ornament--right {
+  right: 10px;
+  animation-delay: -2.2s;
+}
+
+@keyframes lantern-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
 }
 
 .tet-header__inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 9px 44px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: nowrap;
 }
 
 .brand-btn {
   background: transparent;
   border: 0;
-  padding: 0;
+  padding: 2px 6px 2px 2px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   color: inherit;
   text-align: left;
   flex-shrink: 0;
+  border-radius: 14px;
+  transition: transform 0.18s ease, background 0.2s ease;
+}
+
+.brand-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.brand-lantern {
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.15;
+  gap: 2px;
 }
 
 .brand-text strong {
   font-family: var(--font-serif);
-  font-size: 16.5px;
+  font-size: 17.5px;
+  font-weight: 800;
   color: #fef3c7;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 4px rgba(69, 10, 10, 0.45);
   white-space: nowrap;
 }
 
-.brand-text small {
-  font-size: 11px;
-  color: rgba(254, 243, 199, 0.85);
+.brand-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #451a03;
+  background: linear-gradient(90deg, #fef08a, #fbbf24);
+  padding: 1px 7px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
   white-space: nowrap;
 }
 
 .header-search {
-  flex: 1 1 190px;
+  flex: 1 1 200px;
   min-width: 185px;
-  max-width: 245px;
+  max-width: 260px;
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.header-search-toggle {
+.header-actions .header-search-toggle {
   display: none;
 }
 
 .header-search__icon {
   position: absolute;
-  left: 10px;
+  left: 11px;
   font-size: 13px;
   pointer-events: none;
+  opacity: 0.9;
 }
 
 .header-search input {
   width: 100%;
-  padding: 7px 28px 7px 30px;
+  padding: 8px 30px 8px 32px;
   border-radius: 999px;
-  border: 1px solid rgba(254, 243, 199, 0.35);
-  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(254, 240, 138, 0.42);
+  background: rgba(255, 250, 235, 0.15);
+  backdrop-filter: blur(4px);
   color: #fffbeb;
   font-size: 13px;
   outline: none;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .header-search input::placeholder {
-  color: rgba(254, 243, 199, 0.72);
+  color: rgba(254, 243, 199, 0.78);
 }
 
 .header-search input:focus {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: var(--gold-light);
+  background: rgba(255, 250, 235, 0.24);
+  border-color: #fde047;
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.2);
 }
 
 .header-search__clear {
@@ -666,41 +746,46 @@ button {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: nowrap;
   flex-shrink: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(69, 10, 10, 0.26);
+  border: 1px solid rgba(254, 240, 138, 0.22);
 }
 
 .nav-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(254, 243, 199, 0.25);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fffbeb;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #fff8e7;
   font-size: 12.5px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .nav-pill:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
 }
 
 .nav-pill--active {
-  background: #fef3c7;
-  color: var(--crimson-deep);
-  border-color: #fde68a;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+  color: #7a1114;
+  border-color: #fbbf24;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -709,42 +794,56 @@ button {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(254, 243, 199, 0.35);
+  border: 1px solid rgba(254, 240, 138, 0.42);
   background: rgba(255, 255, 255, 0.12);
   font-size: 16px;
   display: grid;
   place-items: center;
-  transition: transform 0.15s, background 0.2s;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
 }
 
 .icon-action:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.04);
   background: rgba(255, 255, 255, 0.24);
 }
 
 .icon-action--on {
-  background: rgba(254, 243, 199, 0.28);
-  border-color: #fde68a;
+  background: rgba(254, 240, 138, 0.28);
+  border-color: #fde047;
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.35);
 }
 
 .user-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 12px 4px 4px;
+  padding: 3px 13px 3px 3px;
   border-radius: 999px;
-  border: 1px solid rgba(254, 243, 199, 0.4);
-  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(254, 240, 138, 0.52);
+  background: rgba(255, 248, 231, 0.16);
   color: #fffbeb;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.user-chip:hover {
+  background: rgba(255, 248, 231, 0.26);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 .user-chip__name {
-  max-width: 120px;
+  max-width: 128px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tet-header__ornament {
+    animation: none;
+  }
 }
 
 /* ===== Avatar Badges ===== */
@@ -2727,11 +2826,506 @@ button {
   margin: 0;
 }
 
+/* ===== Thiết kế Bản đồ phong cách Tết Đinh Mùi 2027 ===== */
+.tet-footer__map-section {
+  max-width: 1320px;
+  margin: 0 auto 20px;
+}
+
+.tet-map-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #fef5e4 100%);
+  border: 2px solid #d97706;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 14px 32px rgba(122, 17, 20, 0.14),
+    0 0 0 3px rgba(253, 230, 138, 0.45);
+}
+
+.tet-map-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(253, 224, 71, 0.2), transparent 40%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 243, 199, 0.04) 0px,
+      rgba(255, 243, 199, 0.04) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(95deg, #690c0f 0%, #9e1b1e 50%, #7f1115 100%);
+  color: #fffbeb;
+}
+
+.tet-map-card__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tet-map-card__badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #451a03;
+  background: linear-gradient(90deg, #fef08a, #fbbf24);
+  padding: 2px 9px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tet-map-card__title-wrap h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: #fef3c7;
+  text-shadow: 0 1px 4px rgba(69, 10, 10, 0.45);
+}
+
+.tet-map-card__title-wrap p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(254, 243, 199, 0.88);
+}
+
+.tet-map-coord-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+  border: 1.5px solid #f59e0b;
+  color: #7a1114;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+}
+
+.tet-map-coord-pill--idle {
+  background: rgba(255, 251, 235, 0.16);
+  border-color: rgba(253, 224, 71, 0.55);
+  color: #fef3c7;
+  box-shadow: none;
+}
+
+.tet-map-card__gold-line {
+  height: 3px;
+  background: linear-gradient(90deg, #b45309, #fde047, #f59e0b, #fef08a, #b45309);
+}
+
+.tet-footer__map-frame,
+.tet-map-frame {
+  position: relative;
+  margin: 14px 16px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #d97706;
+  box-shadow:
+    inset 0 0 0 2px rgba(253, 224, 71, 0.35),
+    0 8px 20px rgba(122, 17, 20, 0.12);
+}
+
+/* Chỉnh tông màu ấm giấy dó / vàng xuân cho nền bản đồ Mapbox */
+.tet-map-frame .map-container,
+.map-panel .map-container {
+  height: 320px;
+  border-radius: 0;
+  background: #f5e6cf;
+}
+
+.tet-map-frame .mapboxgl-canvas,
+.map-panel .mapboxgl-canvas {
+  filter: sepia(0.28) saturate(1.16) hue-rotate(-10deg) brightness(1.01) contrast(1.04);
+}
+
+/* Lớp phủ viền ánh vàng nhẹ bên trong bản đồ */
+.tet-map-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 28px rgba(122, 17, 20, 0.18);
+  border-radius: 14px;
+  z-index: 2;
+}
+
+/* Họa tiết 4 góc khung bản đồ */
+.tet-map-corner {
+  position: absolute;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #fde047;
+  background: rgba(158, 27, 30, 0.88);
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.tet-map-corner--tl {
+  top: 6px;
+  left: 6px;
+}
+
+.tet-map-corner--tr {
+  top: 6px;
+  right: 6px;
+}
+
+.tet-map-corner--bl {
+  bottom: 6px;
+  left: 6px;
+}
+
+.tet-map-corner--br {
+  bottom: 6px;
+  right: 6px;
+}
+
+/* Nổi bật ghim vị trí đỏ son kiểu lồng đèn */
+.tet-map-frame .mapboxgl-marker svg,
+.map-panel .mapboxgl-marker svg {
+  filter: drop-shadow(0 4px 10px rgba(158, 27, 30, 0.55));
+}
+
+/* Tùy biến ô tìm kiếm Mapbox Geocoder theo phong cách Tết */
+.tet-map-frame .mapboxgl-ctrl-top-left {
+  top: 12px;
+  left: 24px;
+}
+
+.tet-map-frame .mapboxgl-ctrl-geocoder,
+.map-panel .mapboxgl-ctrl-geocoder {
+  min-width: 250px;
+  border-radius: 999px !important;
+  border: 1.5px solid #d97706 !important;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff6e0 100%) !important;
+  box-shadow: 0 6px 18px rgba(122, 17, 20, 0.2) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-geocoder--input,
+.map-panel .mapboxgl-ctrl-geocoder--input {
+  color: #451a03 !important;
+  font-weight: 600 !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-geocoder--input::placeholder,
+.map-panel .mapboxgl-ctrl-geocoder--input::placeholder {
+  color: #9a6b43 !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-geocoder--icon-search,
+.map-panel .mapboxgl-ctrl-geocoder--icon-search {
+  fill: #9e1b1e !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-geocoder--button,
+.map-panel .mapboxgl-ctrl-geocoder--button {
+  background: transparent !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-geocoder .suggestions,
+.map-panel .mapboxgl-ctrl-geocoder .suggestions {
+  margin-top: 6px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #e2b874 !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 12px 26px rgba(122, 17, 20, 0.18) !important;
+  overflow: hidden;
+}
+
+.tet-map-frame .mapboxgl-ctrl-geocoder .suggestions > .active > a,
+.tet-map-frame .mapboxgl-ctrl-geocoder .suggestions > li > a:hover,
+.map-panel .mapboxgl-ctrl-geocoder .suggestions > .active > a,
+.map-panel .mapboxgl-ctrl-geocoder .suggestions > li > a:hover {
+  background: #fef3c7 !important;
+  color: #7a1114 !important;
+}
+
+/* Tùy biến cụm nút zoom +/-/la bàn */
+.tet-map-frame .mapboxgl-ctrl-top-right {
+  top: 12px;
+  right: 24px;
+}
+
+.tet-map-frame .mapboxgl-ctrl-group,
+.map-panel .mapboxgl-ctrl-group {
+  background: linear-gradient(180deg, #fffdf9 0%, #fff3d6 100%) !important;
+  border: 1.5px solid #d97706 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(122, 17, 20, 0.2) !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-group button,
+.map-panel .mapboxgl-ctrl-group button {
+  border-color: rgba(217, 119, 6, 0.28) !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-group button:hover,
+.map-panel .mapboxgl-ctrl-group button:hover {
+  background: #fef3c7 !important;
+}
+
+.tet-map-frame .mapboxgl-ctrl-group .mapboxgl-ctrl-icon,
+.map-panel .mapboxgl-ctrl-group .mapboxgl-ctrl-icon {
+  filter: invert(17%) sepia(78%) saturate(2600%) hue-rotate(348deg) brightness(72%) contrast(96%);
+}
+
+/* Đổi nền nhãn bản quyền nhỏ & tránh đè lên họa tiết góc */
+.tet-map-frame .mapboxgl-ctrl-bottom-left {
+  left: 28px;
+  bottom: 4px;
+}
+
+.tet-map-frame .mapboxgl-ctrl-bottom-right {
+  right: 28px;
+  bottom: 4px;
+}
+
+.tet-map-frame .mapboxgl-ctrl-attrib,
+.map-panel .mapboxgl-ctrl-attrib {
+  background: rgba(255, 251, 235, 0.88) !important;
+  color: #6e5449 !important;
+  border-radius: 8px;
+}
+
+.tet-map-card__footer-note {
+  padding: 10px 20px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #7a1114;
+  text-align: center;
+}
+
+/* Trang /map cũng áp dụng khung phong cách Tết tương đồng */
+.map-panel {
+  border: 2px solid #d97706;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fef5e4 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.map-panel h1 {
+  font-family: var(--font-serif);
+  color: var(--crimson-deep);
+}
+
 .tet-footer__actions {
   display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+/* ===== Khu vực tạo hashtag trong khung soạn bài viết ===== */
+.composer-hashtags-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fef5e4 100%);
+  border: 1px dashed #d97706;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.composer-hashtags-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.composer-hashtags-box__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--crimson-deep);
+}
+
+.composer-hashtags-box__count {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.composer-tag-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composer-tag-input-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.composer-tag-input-wrap:focus-within {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(158, 27, 30, 0.1);
+}
+
+.composer-tag-hash {
+  font-weight: 800;
+  color: var(--crimson);
+  font-size: 15px;
+  margin-right: 4px;
+  user-select: none;
+}
+
+.composer-tag-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 8px 4px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.composer-tag-add-btn {
+  flex-shrink: 0;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+
+.composer-tag-hint {
+  margin: -2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--crimson-bright);
+}
+
+.composer-selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.composer-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #b91c1c 0%, #8c1317 100%);
+  border: 1px solid #f59e0b;
+  color: #fffbeb;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(122, 17, 20, 0.18);
+}
+
+.composer-tag-chip button {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 251, 235, 0.22);
+  color: #fffbeb;
+  font-size: 14px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+.composer-tag-chip button:hover {
+  background: rgba(255, 251, 235, 0.4);
+}
+
+@media (max-width: 560px) {
+  .composer-tag-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 680px) {
+  .tet-map-card {
+    border-radius: 16px;
+  }
+
+  .tet-map-card__header {
+    padding: 14px 16px;
+  }
+
+  .tet-map-card__title-wrap h3 {
+    font-size: 17px;
+  }
+
+  .tet-footer__map-frame,
+  .tet-map-frame {
+    margin: 10px 10px 0;
+    border-radius: 12px;
+  }
+
+  .tet-map-frame .map-container,
+  .map-panel .map-container {
+    height: 250px;
+  }
+
+  .tet-map-frame .mapboxgl-ctrl-geocoder {
+    min-width: 190px;
+    max-width: calc(100vw - 110px);
+  }
+
+  .tet-map-corner {
+    display: none;
+  }
+
+  .tet-map-frame .mapboxgl-ctrl-top-left {
+    top: 8px;
+    left: 8px;
+  }
+
+  .tet-map-frame .mapboxgl-ctrl-top-right {
+    top: 8px;
+    right: 8px;
+  }
+
+  .tet-map-frame .mapboxgl-ctrl-bottom-left {
+    left: 4px;
+  }
+
+  .tet-map-frame .mapboxgl-ctrl-bottom-right {
+    right: 4px;
+  }
+
+  .tet-map-frame .mapboxgl-ctrl-attrib {
+    margin-right: 0;
+  }
 }
 
 /* ===== Mobile Bottom Navigation Bar ===== */
@@ -2749,7 +3343,7 @@ button {
     display: none;
   }
 
-  .header-search-toggle {
+  .header-actions .header-search-toggle {
     display: grid;
   }
 
@@ -2921,5 +3515,1130 @@ button {
 
   .header-actions {
     margin-left: 0;
+  }
+}
+
+/* ===== Responsive header ornament tweak ===== */
+@media (max-width: 1380px) {
+  .tet-header__ornament {
+    display: none;
+  }
+
+  .tet-header__inner {
+    padding: 9px 16px;
+  }
+}
+
+/* ===== Thanh điều hướng phụ phong cách lụa vàng Tết ===== */
+.tet-subnav-wrap {
+  position: relative;
+  z-index: 25;
+  background: linear-gradient(180deg, #fff9ec 0%, #fae7c3 100%);
+  border-bottom: 1.5px solid #e2b874;
+  box-shadow: 0 4px 14px rgba(122, 17, 20, 0.08);
+}
+
+.tet-subnav {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tet-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.tet-subnav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tet-subnav__divider {
+  font-size: 9px;
+  color: #d97706;
+  opacity: 0.65;
+  padding: 0 2px;
+  user-select: none;
+}
+
+.tet-subnav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #7a1114;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tet-subnav__link:hover {
+  background: rgba(185, 28, 28, 0.09);
+  border-color: rgba(185, 28, 28, 0.2);
+  transform: translateY(-1px);
+}
+
+.tet-subnav__link--active {
+  color: #fffbeb;
+  background: linear-gradient(135deg, #b91c1c 0%, #8c1317 100%);
+  border-color: #f59e0b;
+  box-shadow: 0 4px 12px rgba(158, 27, 30, 0.28), inset 0 1px 0 rgba(254, 240, 138, 0.35);
+}
+
+.tet-subnav__icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ===== Liên kết tác giả / bạn bè tới trang cá nhân ===== */
+.author-profile-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.author-profile-link:hover strong,
+a.author-profile-link:hover {
+  color: var(--crimson);
+  text-decoration: underline;
+  text-decoration-color: rgba(158, 27, 30, 0.4);
+  text-underline-offset: 2px;
+}
+
+.author-profile-link--avatar {
+  display: inline-flex;
+  border-radius: 50%;
+}
+
+.author-profile-link--avatar:hover {
+  transform: scale(1.05);
+  transition: transform 0.15s ease;
+}
+
+.author-handle-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.author-handle-link:hover {
+  color: var(--crimson);
+  text-decoration: underline;
+}
+
+.profile-panel__visit-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* ===== Nút viền vàng Tết ===== */
+.btn-gold-outline {
+  border: 1.5px solid #d97706;
+  background: #fffbeb;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.btn-gold-outline:hover {
+  background: #fef3c7;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Trang cá nhân phong cách Facebook đậm chất Tết 2027 ===== */
+.fb-profile-main {
+  max-width: 1120px;
+}
+
+.fb-hero-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 22px;
+  overflow: visible;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 18px;
+}
+
+.fb-cover {
+  position: relative;
+  height: 290px;
+  overflow: visible;
+  border-radius: 20px 20px 0 0;
+  background-color: #7a1114;
+}
+
+.fb-cover__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px 20px 0 0;
+}
+
+.fb-cover__overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px 20px 0 0;
+  background:
+    linear-gradient(180deg, rgba(69, 10, 10, 0.28) 0%, transparent 45%, rgba(69, 10, 10, 0.68) 100%);
+  pointer-events: none;
+}
+
+.fb-cover__ribbon {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  background: rgba(122, 17, 20, 0.85);
+  border: 1px solid rgba(253, 224, 71, 0.72);
+  color: #fef3c7;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+.fb-cover__blossoms {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  gap: 6px;
+  font-size: 20px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.fb-cover__motto {
+  position: absolute;
+  left: 200px;
+  bottom: 16px;
+  color: #fef3c7;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  max-width: 520px;
+}
+
+.fb-cover__actions {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  z-index: 25;
+}
+
+.fb-cover-btn {
+  border: 1px solid rgba(253, 224, 71, 0.7);
+  background: rgba(35, 24, 21, 0.76);
+  color: #fef3c7;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.fb-cover-btn:hover {
+  background: rgba(122, 17, 20, 0.92);
+  transform: translateY(-1px);
+}
+
+.fb-cover-picker {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 320px;
+  background: #fffdf9;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 18px 38px rgba(69, 10, 10, 0.25);
+  z-index: 40;
+}
+
+.fb-cover-picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  color: var(--crimson-deep);
+}
+
+.fb-cover-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.fb-cover-option {
+  position: relative;
+  height: 62px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  text-align: left;
+}
+
+.fb-cover-option img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fb-cover-option span {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 3px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fffbeb;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+}
+
+.fb-cover-option--active {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px #9e1b1e;
+}
+
+/* Identity row overlapping cover */
+.fb-identity {
+  padding: 0 26px 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(254, 243, 199, 0.55), transparent 45%),
+    var(--bg-surface);
+}
+
+.fb-identity__left {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.fb-avatar-frame {
+  position: relative;
+  margin-top: -66px;
+  flex-shrink: 0;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde047 0%, #b91c1c 50%, #f59e0b 100%);
+  box-shadow: 0 10px 24px rgba(122, 17, 20, 0.25);
+}
+
+.fb-avatar {
+  width: 146px;
+  height: 146px;
+  font-size: 46px;
+  border: 4px solid #fffdf9;
+}
+
+.fb-avatar-charm {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fffbeb;
+  border: 2px solid #d97706;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fb-identity__info {
+  padding-top: 12px;
+  min-width: 0;
+}
+
+.fb-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fb-name-row h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 29px;
+  line-height: 1.2;
+  color: var(--crimson-deep);
+}
+
+.fb-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fef3c7, #fde68a);
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fb-handle {
+  margin: 4px 0 6px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.fb-stats-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.fb-stats-inline strong {
+  color: var(--ink);
+}
+
+.fb-friends-stack {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.fb-friends-stack__avatars {
+  display: flex;
+  align-items: center;
+}
+
+.fb-mini-avatar-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  margin-left: -8px;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+
+.fb-mini-avatar-btn:first-child {
+  margin-left: 0;
+}
+
+.fb-mini-avatar-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+  z-index: 2;
+}
+
+.fb-friends-stack small {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.fb-identity__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.fb-wish-btn {
+  padding: 9px 15px;
+  font-size: 13.5px;
+  border-radius: 12px;
+}
+
+/* Profile tabs bar */
+.fb-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 20px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg-surface);
+  border-radius: 0 0 20px 20px;
+}
+
+.fb-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.fb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px 10px 0 0;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.fb-tab:hover {
+  background: rgba(254, 243, 199, 0.55);
+  color: var(--crimson-deep);
+}
+
+.fb-tab--active {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+  background: linear-gradient(180deg, transparent 0%, rgba(254, 243, 199, 0.48) 100%);
+}
+
+.fb-tab__count {
+  font-size: 11px;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  padding: 0 6px;
+  border-radius: 999px;
+}
+
+/* 2-column Facebook body */
+.fb-body-grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.fb-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 76px;
+}
+
+.fb-intro-bio {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: center;
+}
+
+.fb-intro-motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fffbeb, #fef3c7, #fffbeb);
+  border: 1px dashed #d97706;
+  color: #9e1b1e;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.fb-intro-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.fb-intro-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.fb-empty-inline {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.fb-photo-grid-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.fb-photo-thumb {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--bg-soft);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fb-photo-thumb:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-sm);
+}
+
+.fb-photo-thumb img,
+.fb-photo-thumb .festive-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fb-friends-sub {
+  margin: -4px 0 10px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.fb-friend-grid-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.fb-friend-mini-card {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.fb-friend-mini-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+}
+
+.fb-friend-mini-card__avatar {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffbeb;
+  font-weight: 700;
+}
+
+.fb-friend-mini-card span {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fb-friend-mini-card:hover span {
+  color: var(--crimson);
+}
+
+/* Right timeline column */
+.fb-timeline-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fb-quick-composer__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-quick-composer__input {
+  flex: 1;
+  border: 1px solid var(--border-strong);
+  background: #fdf6ea;
+  border-radius: 999px;
+  padding: 11px 16px;
+  text-align: left;
+  color: var(--ink-muted);
+  font-size: 14px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.fb-quick-composer__input:hover {
+  background: #fef3c7;
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.fb-quick-composer__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.fb-composer-shortcut {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.fb-composer-shortcut:hover {
+  background: #fef5e4;
+  color: var(--crimson);
+}
+
+.fb-posts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fb-posts-header h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--crimson-deep);
+}
+
+/* About, Friends, Photos tabs */
+.fb-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.fb-section-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--crimson-deep);
+}
+
+.fb-about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fb-about-block {
+  background: #fdf6ea;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.fb-about-block--full {
+  grid-column: 1 / -1;
+}
+
+.fb-about-block h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--crimson-deep);
+}
+
+.fb-about-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border-strong);
+  font-size: 13.5px;
+}
+
+.fb-about-row:last-child {
+  border-bottom: 0;
+}
+
+.fb-about-row span {
+  color: var(--ink-muted);
+}
+
+.fb-about-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fb-stat-pill {
+  background: #fffdf9;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fb-stat-pill strong {
+  font-size: 19px;
+  color: var(--crimson);
+}
+
+.fb-stat-pill span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.fb-friend-search {
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-width: 240px;
+  background: #fdf6ea;
+  outline: none;
+}
+
+.fb-friend-search:focus {
+  border-color: var(--crimson);
+  background: #fffdf9;
+}
+
+.fb-friends-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fb-friend-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fdf6ea;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fb-friend-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.fb-friend-card__main {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: inherit;
+  min-width: 0;
+  flex: 1;
+}
+
+.fb-friend-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fb-friend-card__info strong {
+  font-size: 15px;
+  color: var(--crimson-deep);
+}
+
+.fb-friend-card__info small {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.fb-friend-card__loc {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.fb-friend-card__badge {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fb-friend-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fb-photo-grid-full {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fb-photo-tile {
+  position: relative;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-soft);
+}
+
+.fb-photo-tile img,
+.fb-photo-tile .festive-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fb-photo-tile__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  color: #fffbeb;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.fb-lightbox {
+  width: min(760px, 94vw);
+  max-height: 90vh;
+  background: var(--bg-surface);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.fb-lightbox__head {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, var(--crimson-deep), var(--crimson));
+  color: #fef3c7;
+}
+
+.fb-lightbox__media {
+  max-height: 62vh;
+  overflow: hidden;
+  background: #1c1311;
+  display: grid;
+  place-items: center;
+}
+
+.fb-lightbox__media img {
+  max-width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+}
+
+.fb-lightbox__caption {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.fb-not-found {
+  text-align: center;
+  max-width: 560px;
+  margin: 20px auto;
+  padding: 40px 24px;
+}
+
+.fb-not-found__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.create-page,
+.about-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.create-page h1,
+.about-page h1,
+.map-panel h1 {
+  margin-top: 0;
+}
+
+@media (max-width: 960px) {
+  .fb-body-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fb-side-col {
+    position: static;
+  }
+
+  .fb-cover__motto {
+    display: none;
+  }
+
+  .fb-friends-grid,
+  .fb-about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fb-about-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .tet-subnav {
+    justify-content: flex-start;
+    padding: 8px 12px;
+  }
+
+  .tet-subnav__divider {
+    display: none;
+  }
+
+  .fb-cover {
+    height: 195px;
+  }
+
+  .fb-identity {
+    padding: 0 16px 16px;
+    align-items: center;
+  }
+
+  .fb-identity__left {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .fb-avatar-frame {
+    margin-top: -58px;
+  }
+
+  .fb-avatar {
+    width: 112px;
+    height: 112px;
+    font-size: 34px;
+  }
+
+  .fb-name-row,
+  .fb-stats-inline,
+  .fb-friends-stack,
+  .fb-identity__actions {
+    justify-content: center;
+  }
+
+  .fb-name-row h1 {
+    font-size: 24px;
+  }
+
+  .fb-cover-picker {
+    width: min(300px, calc(100vw - 32px));
+  }
+
+  .fb-quick-composer__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .fb-photo-grid-full {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fb-friend-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fb-friend-card__actions {
+    flex-direction: row;
   }
 }

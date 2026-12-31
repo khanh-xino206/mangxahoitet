@@ -1,5 +1,7 @@
 // Thanh Khoảnh khắc Xuân (Stories): hiển thị danh sách tin ngắn và modal xem tự chuyển trang kèm tương tác
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getProfileHandleByName, getProfileSlug } from "../../data/duLieuTet2027";
 import AvatarBadge from "../dung-chung/AnhDaiDien";
 import FestiveIllustration from "../dung-chung/TranhMinhHoaTet";
 
@@ -191,7 +193,12 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
             </div>
 
             <div className="story-modal__top">
-              <div className="story-modal__author">
+              <Link
+                to={`/profile/${getProfileSlug(activeStory.handle || getProfileHandleByName(activeStory.author))}`}
+                className="story-modal__author author-profile-link"
+                onClick={closeStory}
+                title={`Xem trang cá nhân của ${activeStory.author}`}
+              >
                 <AvatarBadge
                   src={activeStory.avatarImage}
                   text={activeStory.avatarText}
@@ -204,7 +211,7 @@ function StoriesBar({ stories, currentUser, onOpenComposer, onNotify }) {
                     {activeStory.location} · {activeStory.time}
                   </small>
                 </div>
-              </div>
+              </Link>
               <div className="story-modal__head-actions">
                 <button
                   type="button"

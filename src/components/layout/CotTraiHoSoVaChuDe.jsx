@@ -1,4 +1,5 @@
 // Thanh bên trái: hiển thị thẻ hồ sơ cá nhân, danh sách chủ đề lọc bài và các hashtag xu hướng
+import { Link } from "react-router-dom";
 import { CATEGORIES, TRENDING_HASHTAGS } from "../../data/duLieuTet2027";
 import AvatarBadge from "../dung-chung/AnhDaiDien";
 
@@ -20,13 +21,15 @@ function LeftSidebar({
         </div>
         <div className="profile-panel__body">
           <div className="profile-panel__avatar-row">
-            <AvatarBadge
-              src={currentUser.avatarImage}
-              text={currentUser.avatarText}
-              bg={currentUser.avatarBg}
-              alt={currentUser.name}
-              className="avatar-badge avatar-badge--xl"
-            />
+            <Link to="/profile" className="author-profile-link author-profile-link--avatar" title="Xem trang cá nhân">
+              <AvatarBadge
+                src={currentUser.avatarImage}
+                text={currentUser.avatarText}
+                bg={currentUser.avatarBg}
+                alt={currentUser.name}
+                className="avatar-badge avatar-badge--xl"
+              />
+            </Link>
             <button
               type="button"
               className="btn-soft-sm"
@@ -35,7 +38,11 @@ function LeftSidebar({
               ✏️ Sửa hồ sơ
             </button>
           </div>
-          <h3>{currentUser.name}</h3>
+          <h3>
+            <Link to="/profile" className="author-profile-link">
+              {currentUser.name}
+            </Link>
+          </h3>
           <div className="profile-panel__meta">
             <span>{currentUser.handle}</span>
             <span className="profile-panel__location">📍 {currentUser.location}</span>
@@ -47,6 +54,9 @@ function LeftSidebar({
               <strong>{userPostCount}</strong>
               <span>Bài viết</span>
             </div>
+            <Link to="/profile" className="btn-soft-sm profile-panel__visit-btn">
+              Trang cá nhân →
+            </Link>
           </div>
         </div>
       </section>

@@ -1,18 +1,30 @@
-// Khung soạn bài viết mới: nhập nội dung, gắn hashtag, tùy chọn chủ đề/tâm trạng/thiệp, tải ảnh và xem trước trực tiếp
+// Khung soạn bài viết mới: nhập nội dung, tự tạo & gắn hashtag, tùy chọn chủ đề/tâm trạng/thiệp, tải ảnh và xem trước trực tiếp
 import { useRef, useState } from "react";
 import {
   CARD_THEMES,
   CATEGORIES,
   ILLUSTRATION_PRESETS,
   MOODS,
+  TRENDING_HASHTAGS,
 } from "../../data/duLieuTet2027";
 import AvatarBadge from "../dung-chung/AnhDaiDien";
 import FestiveIllustration from "../dung-chung/TranhMinhHoaTet";
 
-const QUICK_TAGS = ["#TetDinhMui2027", "#ChucTet2027", "#29ChapVeNha", "#LiXiOnline"];
+// Chuẩn hóa chuỗi người dùng nhập thành hashtag hợp lệ (hỗ trợ tiếng Việt có dấu, không khoảng trắng)
+function normalizeHashtag(raw) {
+  const cleaned = raw
+    .trim()
+    .replace(/^#+/, "")
+    .replace(/\s+/g, "")
+    .replace(/[^A-Za-z0-9_À-ỹ]/g, "");
+  return cleaned ? `#${cleaned}` : "";
+}
 
 function PostComposer({ currentUser, onCreatePost, inputRef }) {
   const [content, setContent] = useState("");
+  const [hashtags, setHashtags] = useState([]);
+  const [tagInput, setTagInput] = useState("");
+  const [tagHint, setTagHint] = useState("");
   const [category, setCategory] = useState("moments");
   const [mood, setMood] = useState(`${MOODS[0].emoji} ${MOODS[0].label}`);
   const [cardTheme, setCardTheme] = useState("classic");
@@ -24,10 +36,79 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
   const postCategories = CATEGORIES.filter((c) => c.id !== "all");
   const selectedCategory = postCategories.find((c) => c.id === category);
 
-// Chèn nhanh hashtag vào cuối nội dung bài viết
-  function handleAppendTag(tag) {
-    setContent((prev) => (prev.trim() ? `${prev.trim()} ${tag}` : `${tag} `));
+  // Kiểm tra hashtag đã có trong danh sách hay chưa (không phân biệt hoa/thường)
+  function hasHashtag(list, tag) {
+    return list.some((item) => item.toLowerCase() === tag.toLowerCase());
+  }
+
+  // Thêm một hoặc nhiều hashtag mới (hỗ trợ nhập cách nhau bằng dấu phẩy hoặc khoảng trắng)
+  function handleAddCustomTag(rawText = tagInput) {
+    const tokens = rawText
+      .split(/[,\s]+/)
+      .map(normalizeHashtag)
+      .filter(Boolean);
+
+    if (tokens.length === 0) {
+      setTagHint("Hãy nhập chữ hoặc số để tạo hashtag (vd: DuXuan2027).");
+      return;
+    }
+
+    setHashtags((prev) => {
+      const next = [...prev];
+      let addedCount = 0;
+      let duplicateCount = 0;
+      tokens.forEach((tag) => {
+        if (hasHashtag(next, tag)) {
+          duplicateCount += 1;
+        } else if (next.length < 10) {
+          next.push(tag);
+          addedCount += 1;
+        }
+      });
+      if (addedCount > 0) {
+        setTagHint("");
+      } else if (next.length >= 10) {
+        setTagHint("Tối đa 10 hashtag cho mỗi bài viết nhé.");
+      } else if (duplicateCount > 0) {
+        setTagHint("Hashtag này đã được gắn rồi.");
+      }
+      return next;
+    });
+
+    setTagInput("");
     setExpanded(true);
+  }
+
+  // Bật/tắt hashtag gợi ý
+  function handleToggleSuggestedTag(tag) {
+    setTagHint("");
+    setHashtags((prev) => {
+      if (hasHashtag(prev, tag)) {
+        return prev.filter((item) => item.toLowerCase() !== tag.toLowerCase());
+      }
+      if (prev.length >= 10) {
+        setTagHint("Tối đa 10 hashtag cho mỗi bài viết nhé.");
+        return prev;
+      }
+      return [...prev, tag];
+    });
+    setExpanded(true);
+  }
+
+  // Xóa một hashtag đã chọn
+  function handleRemoveTag(tagToRemove) {
+    setHashtags((prev) => prev.filter((tag) => tag !== tagToRemove));
+    setTagHint("");
+  }
+
+  // Nhấn Enter hoặc dấu phẩy trong ô hashtag để thêm ngay (không gửi form bài viết)
+  function handleTagInputKeyDown(e) {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      handleAddCustomTag();
+    } else if (e.key === "Backspace" && !tagInput && hashtags.length > 0) {
+      setHashtags((prev) => prev.slice(0, -1));
+    }
   }
 
   // Đọc tệp ảnh tải lên (giới hạn 1.5MB) thành Data URL để đính kèm vào bài viết
@@ -49,14 +130,40 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
     reader.readAsDataURL(file);
   }
 
+  // Ghép các hashtag chưa có sẵn trong nội dung để đảm bảo bài đăng hiển thị và lọc được hashtag
+  function buildFinalContent(baseText, tagsList) {
+    const lowerBase = baseText.toLowerCase();
+    const missingTags = tagsList.filter(
+      (tag) => !new RegExp(`(^|\\s)${tag.toLowerCase()}(?=$|[\\s.,!?])`, "i").test(lowerBase)
+    );
+    if (missingTags.length === 0) return baseText;
+    return `${baseText}\n${missingTags.join(" ")}`;
+  }
+
   // Xác thực nội dung, gửi dữ liệu bài viết mới lên App và đặt lại form soạn thảo
   async function handleSubmit(e) {
     e.preventDefault();
     const trimmed = content.trim();
     if (!trimmed) return;
 
+    // Nếu người dùng còn chữ trong ô tạo hashtag chưa bấm Thêm thì gộp luôn khi đăng
+    let finalTags = [...hashtags];
+    if (tagInput.trim()) {
+      tagInput
+        .split(/[,\s]+/)
+        .map(normalizeHashtag)
+        .filter(Boolean)
+        .forEach((tag) => {
+          if (!hasHashtag(finalTags, tag) && finalTags.length < 10) {
+            finalTags.push(tag);
+          }
+        });
+    }
+
+    const finalContent = buildFinalContent(trimmed, finalTags);
+
     const succeeded = await onCreatePost({
-      content: trimmed,
+      content: finalContent,
       category,
       mood,
       cardTheme,
@@ -67,6 +174,9 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
     if (!succeeded) return;
 
     setContent("");
+    setHashtags([]);
+    setTagInput("");
+    setTagHint("");
     setCustomImage("");
     setIllustration("none");
     setCardTheme("classic");
@@ -75,7 +185,17 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
   }
 
   const showLivePreview =
-    expanded || Boolean(customImage) || illustration !== "none" || cardTheme !== "classic";
+    expanded ||
+    hashtags.length > 0 ||
+    Boolean(customImage) ||
+    illustration !== "none" ||
+    cardTheme !== "classic";
+
+  const previewText = content.trim()
+    ? buildFinalContent(content.trim(), hashtags)
+    : hashtags.length > 0
+      ? hashtags.join(" ")
+      : "Nội dung lời chúc Xuân Đinh Mùi 2027 của bạn sẽ hiển thị tại đây...";
 
   return (
     <form className={`composer-card composer-card--${cardTheme}`} onSubmit={handleSubmit}>
@@ -97,78 +217,138 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
         />
       </div>
 
-      {/* Tùy chọn mở rộng: gắn hashtag nhanh, chủ đề, tâm trạng, nền thiệp và tranh minh họa */}
-      {expanded && (
-        <>
-          <div className="composer-quick-tags">
-            <span>Gắn thẻ nhanh:</span>
-            {QUICK_TAGS.map((tag) => (
+      {/* Khu vực tạo & quản lý hashtag */}
+      <div className="composer-hashtags-box">
+        <div className="composer-hashtags-box__head">
+          <span className="composer-hashtags-box__title">🏷️ Tạo hashtag cho bài viết</span>
+          <small className="composer-hashtags-box__count">{hashtags.length} / 10</small>
+        </div>
+
+        <div className="composer-tag-input-row">
+          <div className="composer-tag-input-wrap">
+            <span className="composer-tag-hash" aria-hidden="true">#</span>
+            <input
+              type="text"
+              value={tagInput}
+              onChange={(e) => {
+                setTagInput(e.target.value);
+                if (tagHint) setTagHint("");
+              }}
+              onKeyDown={handleTagInputKeyDown}
+              placeholder="Nhập hashtag của bạn (vd: DuXuan2027, BanhTet...)"
+              aria-label="Tạo hashtag mới"
+              maxLength={40}
+            />
+          </div>
+          <button
+            type="button"
+            className="btn-soft composer-tag-add-btn"
+            onClick={() => handleAddCustomTag()}
+            disabled={!tagInput.trim()}
+          >
+            + Thêm thẻ
+          </button>
+        </div>
+
+        {tagHint && (
+          <p className="composer-tag-hint" role="status">
+            {tagHint}
+          </p>
+        )}
+
+        {hashtags.length > 0 && (
+          <div className="composer-selected-tags" aria-label="Hashtag đã gắn">
+            {hashtags.map((tag) => (
+              <span key={tag} className="composer-tag-chip">
+                <span>{tag}</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveTag(tag)}
+                  aria-label={`Bỏ hashtag ${tag}`}
+                  title={`Bỏ ${tag}`}
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="composer-quick-tags">
+          <span>Gợi ý xu hướng:</span>
+          {TRENDING_HASHTAGS.map((tag) => {
+            const active = hasHashtag(hashtags, tag);
+            return (
               <button
                 key={tag}
                 type="button"
-                className="tag-chip"
-                onClick={() => handleAppendTag(tag)}
+                className={`tag-chip ${active ? "tag-chip--active" : ""}`}
+                onClick={() => handleToggleSuggestedTag(tag)}
+                aria-pressed={active}
               >
-                {tag}
+                {active ? `✓ ${tag}` : tag}
               </button>
-            ))}
-          </div>
+            );
+          })}
+        </div>
+      </div>
 
-          <div className="composer-options">
-            <label>
-              <span>Chủ đề</span>
-              <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                {postCategories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.icon} {c.label}
+      {/* Tùy chọn mở rộng: chủ đề, tâm trạng, nền thiệp và tranh minh họa */}
+      {expanded && (
+        <div className="composer-options">
+          <label>
+            <span>Chủ đề</span>
+            <select value={category} onChange={(e) => setCategory(e.target.value)}>
+              {postCategories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.icon} {c.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            <span>Tâm trạng Xuân</span>
+            <select value={mood} onChange={(e) => setMood(e.target.value)}>
+              {MOODS.map((m) => {
+                const val = `${m.emoji} ${m.label}`;
+                return (
+                  <option key={m.id} value={val}>
+                    {val}
                   </option>
-                ))}
-              </select>
-            </label>
+                );
+              })}
+            </select>
+          </label>
 
-            <label>
-              <span>Tâm trạng Xuân</span>
-              <select value={mood} onChange={(e) => setMood(e.target.value)}>
-                {MOODS.map((m) => {
-                  const val = `${m.emoji} ${m.label}`;
-                  return (
-                    <option key={m.id} value={val}>
-                      {val}
-                    </option>
-                  );
-                })}
-              </select>
-            </label>
+          <label>
+            <span>Nền thiệp</span>
+            <select value={cardTheme} onChange={(e) => setCardTheme(e.target.value)}>
+              {CARD_THEMES.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </label>
 
-            <label>
-              <span>Nền thiệp</span>
-              <select value={cardTheme} onChange={(e) => setCardTheme(e.target.value)}>
-                {CARD_THEMES.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              <span>Tranh minh họa Tết</span>
-              <select
-                value={illustration}
-                onChange={(e) => {
-                  setIllustration(e.target.value);
-                  if (e.target.value !== "none") setCustomImage("");
-                }}
-              >
-                {ILLUSTRATION_PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </>
+          <label>
+            <span>Tranh minh họa Tết</span>
+            <select
+              value={illustration}
+              onChange={(e) => {
+                setIllustration(e.target.value);
+                if (e.target.value !== "none") setCustomImage("");
+              }}
+            >
+              {ILLUSTRATION_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       )}
 
       {/* Khung xem trước trực tiếp bài viết trước khi đăng */}
@@ -206,7 +386,7 @@ function PostComposer({ currentUser, onCreatePost, inputRef }) {
           </div>
 
           <p className={`composer-live-preview__text ${!content.trim() ? "is-placeholder" : ""}`}>
-            {content.trim() || "Nội dung lời chúc Xuân Đinh Mùi 2027 của bạn sẽ hiển thị tại đây..."}
+            {previewText}
           </p>
 
           {customImage && (

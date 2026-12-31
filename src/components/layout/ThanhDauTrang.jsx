@@ -1,4 +1,4 @@
-// Thanh đầu trang cố định: logo thương hiệu, thanh tìm kiếm, tab điều hướng, nút hiệu ứng hoa xuân và hồ sơ
+// Thanh đầu trang cố định cách điệu Tết Đinh Mùi 2027: lồng đèn trang trí, logo, tìm kiếm, tab tính năng và truy cập trang cá nhân
 import { useRef, useState } from "react";
 import AvatarBadge from "../dung-chung/AnhDaiDien";
 
@@ -11,7 +11,7 @@ function Header({
   showPetals,
   onToggleEffects,
   currentUser,
-  onOpenProfileModal,
+  onOpenMyProfile,
 }) {
   const [searchExpanded, setSearchExpanded] = useState(false);
   const searchInputRef = useRef(null);
@@ -34,6 +34,30 @@ function Header({
 
   return (
     <header className="tet-header">
+      {/* Họa tiết ánh kim & lồng đèn treo hai bên tạo điểm nhấn lễ hội */}
+      <span className="tet-header__ornament tet-header__ornament--left" aria-hidden="true">
+        <svg viewBox="0 0 36 54" width="28" height="42">
+          <line x1="18" y1="0" x2="18" y2="10" stroke="#FDE68A" strokeWidth="1.5" />
+          <rect x="11" y="9" width="14" height="3.5" rx="1.5" fill="#F59E0B" />
+          <ellipse cx="18" cy="24" rx="12" ry="13" fill="#DC2626" stroke="#FDE68A" strokeWidth="1.6" />
+          <path d="M18 11 C13 18 13 30 18 37 M18 11 C23 18 23 30 18 37" stroke="#FDE68A" strokeWidth="1" fill="none" opacity="0.65" />
+          <rect x="12" y="36" width="12" height="3.5" rx="1.5" fill="#F59E0B" />
+          <line x1="18" y1="39.5" x2="18" y2="51" stroke="#FDE68A" strokeWidth="1.8" />
+          <circle cx="18" cy="51.5" r="2" fill="#FBBF24" />
+        </svg>
+      </span>
+      <span className="tet-header__ornament tet-header__ornament--right" aria-hidden="true">
+        <svg viewBox="0 0 36 54" width="28" height="42">
+          <line x1="18" y1="0" x2="18" y2="10" stroke="#FDE68A" strokeWidth="1.5" />
+          <rect x="11" y="9" width="14" height="3.5" rx="1.5" fill="#F59E0B" />
+          <ellipse cx="18" cy="24" rx="12" ry="13" fill="#DC2626" stroke="#FDE68A" strokeWidth="1.6" />
+          <path d="M18 11 C13 18 13 30 18 37 M18 11 C23 18 23 30 18 37" stroke="#FDE68A" strokeWidth="1" fill="none" opacity="0.65" />
+          <rect x="12" y="36" width="12" height="3.5" rx="1.5" fill="#F59E0B" />
+          <line x1="18" y1="39.5" x2="18" y2="51" stroke="#FDE68A" strokeWidth="1.8" />
+          <circle cx="18" cy="51.5" r="2" fill="#FBBF24" />
+        </svg>
+      </span>
+
       <div className={`tet-header__inner ${searchExpanded ? "tet-header__inner--searching" : ""}`}>
         <button
           type="button"
@@ -42,21 +66,31 @@ function Header({
           title="Về bảng tin Tết 2027"
         >
           <span className="brand-lantern" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="34" height="34">
-              <rect width="40" height="40" rx="11" fill="#FEF3C7" />
-              <line x1="20" y1="3" x2="20" y2="8" stroke="#9E1B1E" strokeWidth="2" />
-              <rect x="13" y="8" width="14" height="3" rx="1.5" fill="#D97706" />
-              <ellipse cx="20" cy="20" rx="11" ry="10" fill="#B91C1C" stroke="#D97706" strokeWidth="1.5" />
-              <rect x="14" y="29" width="12" height="3" rx="1.5" fill="#D97706" />
-              <line x1="20" y1="32" x2="20" y2="37" stroke="#B91B1C" strokeWidth="2" />
-              <text x="20" y="23" textAnchor="middle" fill="#FEF3C7" fontSize="8.5" fontWeight="bold" fontFamily="serif">
+            <svg viewBox="0 0 44 44" width="38" height="38">
+              <defs>
+                <linearGradient id="brandBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#FFFBEB" />
+                  <stop offset="100%" stopColor="#FDE68A" />
+                </linearGradient>
+                <linearGradient id="lanternBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#DC2626" />
+                  <stop offset="100%" stopColor="#7F1D1D" />
+                </linearGradient>
+              </defs>
+              <rect width="44" height="44" rx="13" fill="url(#brandBg)" stroke="#F59E0B" strokeWidth="1.6" />
+              <line x1="22" y1="3.5" x2="22" y2="8.5" stroke="#9E1B1E" strokeWidth="2" />
+              <rect x="14.5" y="8" width="15" height="3.2" rx="1.5" fill="#D97706" />
+              <ellipse cx="22" cy="21.5" rx="12" ry="11" fill="url(#lanternBody)" stroke="#F59E0B" strokeWidth="1.6" />
+              <rect x="15.5" y="31.5" width="13" height="3.2" rx="1.5" fill="#D97706" />
+              <line x1="22" y1="34.7" x2="22" y2="40" stroke="#9E1B1E" strokeWidth="2" />
+              <text x="22" y="25" textAnchor="middle" fill="#FEF3C7" fontSize="10" fontWeight="bold" fontFamily="Georgia, serif">
                 27
               </text>
             </svg>
           </span>
           <span className="brand-text">
             <strong>Tết Letters 2027</strong>
-            <small>Xuân Đinh Mùi</small>
+            <small className="brand-badge">✦ Xuân Đinh Mùi ✦</small>
           </span>
         </button>
 
@@ -67,7 +101,7 @@ function Header({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Tìm bài, #hashtag..."
+            placeholder="Tìm bài, tác giả, #hashtag..."
             aria-label="Tìm kiếm bài viết Tết 2027"
           />
           {(searchQuery || searchExpanded) && (
@@ -82,7 +116,7 @@ function Header({
           )}
         </div>
 
-        <nav className="header-nav" aria-label="Điều hướng chính">
+        <nav className="header-nav" aria-label="Điều hướng tính năng Tết">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -91,7 +125,7 @@ function Header({
               onClick={() => onTabChange(tab.id)}
               title={tab.label}
             >
-              <span>{tab.icon}</span>
+              <span className="nav-pill__icon">{tab.icon}</span>
               <span className="nav-pill__label">{tab.label}</span>
             </button>
           ))}
@@ -119,8 +153,8 @@ function Header({
           <button
             type="button"
             className="user-chip"
-            onClick={onOpenProfileModal}
-            title="Chỉnh sửa hồ sơ cá nhân"
+            onClick={onOpenMyProfile}
+            title="Xem trang cá nhân của bạn"
           >
             <AvatarBadge
               src={currentUser.avatarImage}
@@ -132,6 +166,9 @@ function Header({
           </button>
         </div>
       </div>
+
+      {/* Đường viền họa tiết vàng ánh kim dưới chân header */}
+      <div className="tet-header__gold-trim" aria-hidden="true" />
     </header>
   );
 }

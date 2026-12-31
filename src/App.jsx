@@ -1,5 +1,6 @@
 // Component gốc quản lý toàn bộ trạng thái, lưu trữ localStorage và điều phối các trang/tính năng của Tết Letters 2027
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import Header from "./components/layout/ThanhDauTrang";
 import CountdownBanner from "./components/layout/BannerDemNguocTet";
 import LeftSidebar from "./components/layout/CotTraiHoSoVaChuDe";
@@ -12,6 +13,12 @@ import GreetingCardStudio from "./components/tinh-nang-tet/TrangTaoThiepTet";
 import TetDecorations from "./components/dung-chung/HieuUngHoaPhaoTet";
 import ProfileModal from "./components/dung-chung/HopThoaiSuaHoSo";
 import Footer from "./components/layout/ChanTrang";
+import Navigation from "./components/Navigation";
+import HomePage from "./pages/HomePage";
+import CreatePostPage from "./pages/CreatePostPage";
+import MapPage from "./pages/MapPage";
+import ProfilePage from "./pages/ProfilePage";
+import AboutPage from "./pages/AboutPage";
 import { getPosts, sendPost } from "./services/postService";
 import {
   AVATAR_BY_AUTHOR,
@@ -22,7 +29,6 @@ import {
   STORIES,
   SUGGESTED_FRIENDS,
 } from "./data/duLieuTet2027";
-import MapView from "./components/MapView";
 
 // Khóa lưu trạng thái ứng dụng trên localStorage và cấu hình mặc định của người dùng / Ví Lộc
 const STORAGE_KEY = "tet-letters-2027-state-v1";
@@ -33,6 +39,7 @@ const DEFAULT_USER = {
   avatarText: "BX",
   avatarBg: "#9E1B1E",
   avatarImage: DEFAULT_USER_AVATAR,
+  coverId: "flower-road",
   location: "TP.HCM",
   bio: "Đếm ngược từng ngày về sum vầy đón Tết Đinh Mùi 2027 cùng gia đình! 🏮",
 };
@@ -131,6 +138,7 @@ function loadSavedState(storageKey = STORAGE_KEY) {
 }
 
 function App() {
+  const navigate = useNavigate();
   const storageKey = STORAGE_KEY;
   const saved = useMemo(() => loadSavedState(storageKey), [storageKey]);
 
@@ -152,6 +160,9 @@ function App() {
   );
   const [lixiHistory, setLixiHistory] = useState(() => saved?.lixiHistory || []);
   const [friends, setFriends] = useState(() => hydrateFriends(saved?.friends));
+  const [addedFriendSlugs, setAddedFriendSlugs] = useState(() =>
+    Array.isArray(saved?.addedFriendSlugs) ? saved.addedFriendSlugs : ["minhanh.xuan", "quocbao.hn"]
+  );
 
   // Trạng thái giao diện, bộ lọc và hộp thoại
   const [activeTab, setActiveTab] = useState("feed");
@@ -159,8 +170,6 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [showComposer, setShowComposer] = useState(false);
-  const [showMap, setShowMap] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState(null);
   const [likedOnly, setLikedOnly] = useState(false);
   const [showPetals, setShowPetals] = useState(true);
   const [burstKey, setBurstKey] = useState(0);
@@ -185,7 +194,14 @@ function App() {
     try {
       localStorage.setItem(
         storageKey,
-        JSON.stringify({ posts, currentUser, walletBalance, lixiHistory, friends })
+        JSON.stringify({
+          posts,
+          currentUser,
+          walletBalance,
+          lixiHistory,
+          friends,
+          addedFriendSlugs,
+        })
       );
     } catch (error) {
       notify(
@@ -194,7 +210,7 @@ function App() {
           : "Không thể lưu dữ liệu trên trình duyệt."
       );
     }
-  }, [storageKey, posts, currentUser, walletBalance, lixiHistory, friends]);
+  }, [storageKey, posts, currentUser, walletBalance, lixiHistory, friends, addedFriendSlugs]);
 
   // Cập nhật tiêu đề tab trình duyệt theo số lượng bài viết hiện có
   useEffect(() => {
@@ -287,6 +303,7 @@ function App() {
       setActiveCategory("all");
       triggerBurst();
       notify("🏮 Đã đăng bài viết đón Xuân Đinh Mùi 2027!");
+      navigate("/");
       return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : "Gửi bài viết thất bại";
@@ -463,6 +480,24 @@ function App() {
     notify(`🌸 Đã gửi lời chúc Đinh Mùi 2027 tới ${target?.name || "bạn"}!`);
   }
 
+  // Kết bạn / hủy kết bạn trên trang cá nhân người khác
+  function handleToggleFriend(slug, friendName) {
+    setAddedFriendSlugs((prev) => {
+      const exists = prev.includes(slug);
+      notify(
+        exists
+          ? `Đã hủy kết bạn với ${friendName}.`
+          : `🤝 Đã kết bạn Xuân Đinh Mùi 2027 với ${friendName}!`
+      );
+      return exists ? prev.filter((item) => item !== slug) : [...prev, slug];
+    });
+  }
+
+  // Đổi ảnh bìa trang cá nhân của người dùng hiện tại
+  function handleChangeCover(coverId) {
+    setCurrentUser((prev) => ({ ...prev, coverId }));
+  }
+
   // Xóa dữ liệu localStorage và khôi phục toàn bộ trạng thái mẫu ban đầu
   function handleResetDemo() {
     localStorage.removeItem(storageKey);
@@ -471,6 +506,7 @@ function App() {
     setWalletBalance(DEFAULT_WALLET_BALANCE);
     setLixiHistory([]);
     setFriends(SUGGESTED_FRIENDS);
+    setAddedFriendSlugs(["minhanh.xuan", "quocbao.hn"]);
     setActiveCategory("all");
     setSearchQuery("");
     setLikedOnly(false);
@@ -550,7 +586,10 @@ function App() {
       <Header
         tabs={navTabs}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={(tab) => {
+          setActiveTab(tab);
+          navigate("/");
+        }}
         searchQuery={searchQuery}
         onSearchChange={(val) => {
           setSearchQuery(val);
@@ -561,10 +600,16 @@ function App() {
         showPetals={showPetals}
         onToggleEffects={handleToggleEffects}
         currentUser={currentUser}
-        onOpenProfileModal={() => setShowProfileModal(true)}
+        onOpenMyProfile={() => navigate("/profile")}
       />
 
-      <main className="tet-main">
+      <Navigation />
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+      <HomePage>
         <CountdownBanner
           onOpenFortune={() => setActiveTab("fortune")}
           onOpenCards={() => setActiveTab("cards")}
@@ -622,26 +667,6 @@ function App() {
                     >
                       {showComposer ? "Đóng biểu mẫu" : "Tạo bài viết"}
                     </button>
-                    <button
-                      type="button"
-                      className="btn-primary composer-toggle"
-                      onClick={() => setShowMap((visible) => !visible)}
-                    >
-                      {showMap ? "Ẩn bản đồ" : "Hiện bản đồ"}
-                    </button>
-                    {showMap && (
-                      <section className="map-panel">
-                        <h2>Bản đồ cộng đồng Letters Social Mini</h2>
-                        <MapView onLocationChange={setSelectedLocation} />
-                        {selectedLocation ? (
-                          <p>
-                            Đã chọn: {selectedLocation.lat.toFixed(5)}, {selectedLocation.lng.toFixed(5)}
-                          </p>
-                        ) : (
-                          <p>Nhấn vào bản đồ để chọn vị trí.</p>
-                        )}
-                      </section>
-                    )}
                     {showComposer && (
                       <div id="post-composer">
                         <PostComposer
@@ -742,7 +767,89 @@ function App() {
             onNotify={notify}
           />
         )}
-      </main>
+      </HomePage>
+          }
+        />
+        <Route
+          path="/create"
+          element={
+            <CreatePostPage
+              currentUser={currentUser}
+              onCreatePost={handleCreatePost}
+              inputRef={composerRef}
+              sending={sendingPost}
+              error={sendError}
+            />
+          }
+        />
+        <Route
+          path="/map"
+          element={<MapPage />}
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProfilePage
+              currentUser={currentUser}
+              posts={posts}
+              friends={friends}
+              addedFriendSlugs={addedFriendSlugs}
+              onToggleFriend={handleToggleFriend}
+              onSendFriendWish={handleSendFriendWish}
+              onEditProfile={() => setShowProfileModal(true)}
+              onChangeCover={handleChangeCover}
+              onOpenCards={() => {
+                setActiveTab("cards");
+                navigate("/");
+              }}
+              onReact={handleReact}
+              onGiftLixi={handleGiftLixi}
+              onAddComment={handleAddComment}
+              onToggleBookmark={handleToggleBookmark}
+              onDeletePost={handleDeletePost}
+              onSelectHashtag={handleSelectHashtag}
+              onSharePost={handleSharePost}
+              onNotify={notify}
+            />
+          }
+        />
+        <Route
+          path="/profile/:handle"
+          element={
+            <ProfilePage
+              currentUser={currentUser}
+              posts={posts}
+              friends={friends}
+              addedFriendSlugs={addedFriendSlugs}
+              onToggleFriend={handleToggleFriend}
+              onSendFriendWish={handleSendFriendWish}
+              onEditProfile={() => setShowProfileModal(true)}
+              onChangeCover={handleChangeCover}
+              onOpenCards={() => {
+                setActiveTab("cards");
+                navigate("/");
+              }}
+              onReact={handleReact}
+              onGiftLixi={handleGiftLixi}
+              onAddComment={handleAddComment}
+              onToggleBookmark={handleToggleBookmark}
+              onDeletePost={handleDeletePost}
+              onSelectHashtag={handleSelectHashtag}
+              onSharePost={handleSharePost}
+              onNotify={notify}
+            />
+          }
+        />
+        <Route path="/about" element={<AboutPage />} />
+        <Route
+          path="*"
+          element={
+            <main className="tet-main">
+              <p role="status">Không tìm thấy trang.</p>
+            </main>
+          }
+        />
+      </Routes>
 
       <Footer onResetDemo={handleResetDemo} />
 
@@ -754,7 +861,10 @@ function App() {
             type="button"
             className={`mobile-bottom-nav__item ${activeTab === tab.id ? "mobile-bottom-nav__item--active" : ""
               }`}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => {
+              setActiveTab(tab.id);
+              navigate("/");
+            }}
           >
             <span className="mobile-bottom-nav__icon">
               {tab.icon}

@@ -19,6 +19,229 @@ export const AVATAR_BY_AUTHOR = {
   "Bùi Ngọc Diệp": pub("605748259_122255340500086111_5441352787166368360_n.jpg"),
 };
 
+// Danh sách ảnh bìa Tết để người dùng chọn cho trang cá nhân
+export const COVER_PRESETS = [
+  {
+    id: "flower-road",
+    label: "Đường hoa Nguyễn Huệ",
+    image: pub("images/tet-post-1.png"),
+    gradient: "linear-gradient(135deg, #7a1114 0%, #b91c1c 45%, #d97706 100%)",
+  },
+  {
+    id: "post-office",
+    label: "Bưu điện Sài Gòn",
+    image: pub("images/tet-post-2.png"),
+    gradient: "linear-gradient(135deg, #7c2d12 0%, #b45309 55%, #f59e0b 100%)",
+  },
+  {
+    id: "river-spring",
+    label: "Du xuân sông nước",
+    image: pub("images/tet-post-3.png"),
+    gradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #d97706 100%)",
+  },
+  {
+    id: "zoo-garden",
+    label: "Vườn xuân sum vầy",
+    image: pub("images/tet-post-4.png"),
+    gradient: "linear-gradient(135deg, #166534 0%, #15803d 55%, #b45309 100%)",
+  },
+  {
+    id: "pagoda-night",
+    label: "Đêm lễ chùa bình an",
+    image: pub("images/tet-post-5.png"),
+    gradient: "linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #b45309 100%)",
+  },
+  {
+    id: "royal-lacquer",
+    label: "Sơn mài Đinh Mùi",
+    image: "",
+    gradient: "radial-gradient(circle at 20% 20%, rgba(253, 224, 71, 0.35), transparent 40%), linear-gradient(135deg, #5c0b0e 0%, #9e1b1e 50%, #7c2d12 100%)",
+  },
+];
+
+// Dữ liệu hồ sơ cá nhân phong phú cho từng tài khoản cộng đồng Tết 2027
+export const USER_PROFILES = {
+  "minhanh.xuan": {
+    handle: "@minhanh.xuan",
+    name: "Nguyễn Minh Anh",
+    avatarText: "MA",
+    avatarBg: "#B91C1C",
+    avatarImage: AVATAR_BY_AUTHOR["Nguyễn Minh Anh"],
+    coverId: "flower-road",
+    badge: "🌼 Đại sứ Đường Hoa",
+    location: "Quận 1, TP.HCM",
+    hometown: "Bến Tre",
+    work: "Nhiếp ảnh gia & Yêu sắc hoa xuân",
+    education: "ĐH Khoa học Xã hội & Nhân văn TP.HCM",
+    relationship: "Độc thân vui tính đón Tết",
+    favoriteTet: "Dạo đường hoa, chụp mai vàng & uống trà mứt gừng",
+    joined: "Xuân Bính Ngọ 2026",
+    zodiacWish: "Vạn sự hanh thông · Sắc hoa rạng rỡ",
+    bio: "Mê lang thang chợ hoa sáng sớm, ghi lại từng khoảnh khắc mai vàng khoe sắc trước thềm Đinh Mùi 2027. 🌼📸",
+    followersCount: 1248,
+    friendsCount: 386,
+  },
+  "quocbao.hn": {
+    handle: "@quocbao.hn",
+    name: "Trần Quốc Bảo",
+    avatarText: "QB",
+    avatarBg: "#991B1B",
+    avatarImage: AVATAR_BY_AUTHOR["Trần Quốc Bảo"],
+    coverId: "post-office",
+    badge: "📮 Sứ giả Lời Chúc",
+    location: "Hoàn Kiếm, Hà Nội",
+    hometown: "Nam Định",
+    work: "Nhà thiết kế đồ họa & Viết thư tay",
+    education: "ĐH Mỹ thuật Công nghiệp",
+    relationship: "Đã đính hôn",
+    favoriteTet: "Viết thiệp đỏ, xin chữ Ông Đồ & dạo Hồ Gươm đêm Giao thừa",
+    joined: "Xuân Ất Tỵ 2025",
+    zodiacWish: "An khang thịnh vượng · Đinh Mùi cát tường",
+    bio: "Giữ thói quen gửi thiệp giấy chúc Tết cho người thân mỗi độ xuân về. Chúc cả nhà năm mới bình an! 💌🏮",
+    followersCount: 982,
+    friendsCount: 294,
+  },
+  "hoainam.kitchen": {
+    handle: "@hoainam.kitchen",
+    name: "Lê Hoài Nam",
+    avatarText: "HN",
+    avatarBg: "#15803D",
+    avatarImage: AVATAR_BY_AUTHOR["Lê Hoài Nam"],
+    coverId: "river-spring",
+    badge: "🥟 Bếp trưởng Bánh Chưng",
+    location: "TP. Huế",
+    hometown: "Thừa Thiên Huế",
+    work: "Bếp trưởng ẩm thực truyền thống",
+    education: "Trường Cao đẳng Du lịch Huế",
+    relationship: "Đang hẹn hò",
+    favoriteTet: "Canh nồi bánh chưng đêm 26 Chạp & làm dưa món",
+    joined: "Xuân Giáp Thìn 2024",
+    zodiacWish: "Gia đình sum vầy · Mâm cỗ đủ đầy",
+    bio: "Đam mê giữ gìn hương vị Tết xưa: lá dong xanh, nếp mới thơm và bếp lửa hồng ấm áp tình thân. 🥟🔥",
+    followersCount: 1540,
+    friendsCount: 412,
+  },
+  "thuha.art": {
+    handle: "@thuha.art",
+    name: "Phạm Thu Hà",
+    avatarText: "TH",
+    avatarBg: "#B45309",
+    avatarImage: AVATAR_BY_AUTHOR["Phạm Thu Hà"],
+    coverId: "zoo-garden",
+    badge: "✍️ Thư pháp gia Xuân",
+    location: "Hội An, Quảng Nam",
+    hometown: "Quảng Nam",
+    work: "Nghệ sĩ thư pháp & Thủ công đèn lồng",
+    education: "ĐH Sư phạm Nghệ thuật",
+    relationship: "Độc thân",
+    favoriteTet: "Vẽ câu đối đỏ, thả hoa đăng & thưởng trà phố cổ",
+    joined: "Xuân Ất Tỵ 2025",
+    zodiacWish: "Phúc đến gia đình · Vạn sự an",
+    bio: "Mực tàu giấy đỏ bên hiên phố cổ Hội An. Nhận viết chữ Phúc - Lộc - Thọ đón Xuân Đinh Mùi 2027. 🏮🖌️",
+    followersCount: 1875,
+    friendsCount: 520,
+  },
+  "giahuy.dev": {
+    handle: "@giahuy.dev",
+    name: "Võ Gia Huy",
+    avatarText: "GH",
+    avatarBg: "#7C2D12",
+    avatarImage: AVATAR_BY_AUTHOR["Võ Gia Huy"],
+    coverId: "pagoda-night",
+    badge: "💻 Code thủ Đón Tết",
+    location: "Đà Nẵng",
+    hometown: "Quảng Ngãi",
+    work: "Kỹ sư Phần mềm Full-stack",
+    education: "ĐH Bách khoa Đà Nẵng",
+    relationship: "Học cách trả lời câu 'Bao giờ cưới?'",
+    favoriteTet: "Fix bug sạch sẽ trước 23 Chạp rồi về quê ngủ nướng",
+    joined: "Xuân Bính Ngọ 2026",
+    zodiacWish: "Không bug cả năm · Lương thưởng đầy ví",
+    bio: "Dọn bug trước khi dọn nhà, deploy niềm vui cho cả cộng đồng Tết Letters 2027! 🤣🚀",
+    followersCount: 742,
+    friendsCount: 268,
+  },
+  "khanhlinh.dl": {
+    handle: "@khanhlinh.dl",
+    name: "Đặng Khánh Linh",
+    avatarText: "KL",
+    avatarBg: "#BE123C",
+    avatarImage: AVATAR_BY_AUTHOR["Đặng Khánh Linh"],
+    coverId: "flower-road",
+    badge: "🌸 Thợ săn Mai Anh Đào",
+    location: "Đà Lạt, Lâm Đồng",
+    hometown: "Lâm Đồng",
+    work: "Blogger du lịch & Cà phê rang xay",
+    education: "ĐH Đà Lạt",
+    relationship: "Độc thân",
+    favoriteTet: "Đón bình minh sương sớm giữa rừng hoa mai anh đào",
+    joined: "Xuân Bính Ngọ 2026",
+    zodiacWish: "Tâm an trí sáng · Duyên xuân nở rộ",
+    bio: "Đà Lạt mùa này hồng rực mai anh đào rồi, ai lên du xuân 2027 hú Linh dẫn đi uống cà phê nhé! 🌸☕",
+    followersCount: 1120,
+    friendsCount: 305,
+  },
+  "ducthinh.ct": {
+    handle: "@ducthinh.ct",
+    name: "Hoàng Đức Thịnh",
+    avatarText: "ĐT",
+    avatarBg: "#047857",
+    avatarImage: AVATAR_BY_AUTHOR["Hoàng Đức Thịnh"],
+    coverId: "river-spring",
+    badge: "🚤 Bạn Xuân Miền Tây",
+    location: "Cần Thơ",
+    hometown: "Cần Thơ",
+    work: "Chủ vườn cây ăn trái & Du lịch sinh thái",
+    education: "ĐH Cần Thơ",
+    relationship: "Đã kết hôn",
+    favoriteTet: "Chợ nổi Cái Răng tấp nập ghe hoa và bánh tét lá cẩm",
+    joined: "Xuân Giáp Thìn 2024",
+    zodiacWish: "Thuận buồm xuôi gió · Mùa màng bội thu",
+    bio: "Chân chất miền Tây, mến khách quanh năm. Đón Xuân Đinh Mùi 2027 ghé Cần Thơ ăn bánh tét lá cẩm nha! 🚤🌼",
+    followersCount: 830,
+    friendsCount: 441,
+  },
+  "ngocdiep.hp": {
+    handle: "@ngocdiep.hp",
+    name: "Bùi Ngọc Diệp",
+    avatarText: "ND",
+    avatarBg: "#B45309",
+    avatarImage: AVATAR_BY_AUTHOR["Bùi Ngọc Diệp"],
+    coverId: "royal-lacquer",
+    badge: "🏮 Người giữ nếp Xuân",
+    location: "Hải Phòng",
+    hometown: "Hải Phòng",
+    work: "Thiết kế nội thất & Trang trí Tết",
+    education: "ĐH Kiến trúc Hà Nội",
+    relationship: "Đang tìm hiểu",
+    favoriteTet: "Cắm đào phai, treo đèn lồng đỏ & bày mâm ngũ quả",
+    joined: "Xuân Ất Tỵ 2025",
+    zodiacWish: "Phú quý vinh hoa · Đón lộc đầu năm",
+    bio: "Yêu vẻ đẹp ấm cúng của ngôi nhà ngày Tết với sắc đỏ son, vàng mai và mùi hương trầm nhẹ dịu. 🏮✨",
+    followersCount: 695,
+    friendsCount: 229,
+  },
+};
+
+// Chuẩn hóa handle thành dạng slug không có dấu @ để dùng trên URL
+export function getProfileSlug(handle = "") {
+  return String(handle).trim().replace(/^@+/, "").toLowerCase();
+}
+
+// Tìm handle từ tên hiển thị của tác giả hoặc bạn bè
+export function getProfileHandleByName(name = "") {
+  const cleanName = String(name).trim().toLowerCase();
+  const matched = Object.values(USER_PROFILES).find(
+    (profile) => profile.name.toLowerCase() === cleanName
+  );
+  return matched ? matched.handle : "";
+}
+
+// Lấy thông tin ảnh bìa theo coverId (mặc định Sơn mài Đinh Mùi)
+export function getCoverPreset(coverId = "royal-lacquer") {
+  return COVER_PRESETS.find((preset) => preset.id === coverId) || COVER_PRESETS[0];
+}
+
 // Danh sách chủ đề lọc và phân loại bài viết trên bảng tin
 export const CATEGORIES = [
   { id: "all", label: "Tất cả bảng tin", icon: "🏮" },
@@ -107,6 +330,7 @@ export const STORIES = [
   {
     id: "st1",
     author: "Nguyễn Minh Anh",
+    handle: "@minhanh.xuan",
     avatarText: "MA",
     avatarBg: "#B91C1C",
     avatarImage: AVATAR_BY_AUTHOR["Nguyễn Minh Anh"],
@@ -120,6 +344,7 @@ export const STORIES = [
   {
     id: "st2",
     author: "Trần Quốc Bảo",
+    handle: "@quocbao.hn",
     avatarText: "QB",
     avatarBg: "#991B1B",
     avatarImage: AVATAR_BY_AUTHOR["Trần Quốc Bảo"],
@@ -133,6 +358,7 @@ export const STORIES = [
   {
     id: "st3",
     author: "Phạm Thu Hà",
+    handle: "@thuha.art",
     avatarText: "TH",
     avatarBg: "#15803D",
     avatarImage: AVATAR_BY_AUTHOR["Phạm Thu Hà"],
@@ -146,6 +372,7 @@ export const STORIES = [
   {
     id: "st4",
     author: "Lê Hoài Nam",
+    handle: "@hoainam.kitchen",
     avatarText: "HN",
     avatarBg: "#B45309",
     avatarImage: AVATAR_BY_AUTHOR["Lê Hoài Nam"],
@@ -159,6 +386,7 @@ export const STORIES = [
   {
     id: "st5",
     author: "Võ Gia Huy",
+    handle: "@giahuy.dev",
     avatarText: "GH",
     avatarBg: "#7C2D12",
     avatarImage: AVATAR_BY_AUTHOR["Võ Gia Huy"],
@@ -395,6 +623,7 @@ export const SUGGESTED_FRIENDS = [
   {
     id: "f1",
     name: "Đặng Khánh Linh",
+    handle: "@khanhlinh.dl",
     location: "Đà Lạt",
     avatarText: "KL",
     avatarBg: "#BE123C",
@@ -405,6 +634,7 @@ export const SUGGESTED_FRIENDS = [
   {
     id: "f2",
     name: "Hoàng Đức Thịnh",
+    handle: "@ducthinh.ct",
     location: "Cần Thơ",
     avatarText: "ĐT",
     avatarBg: "#047857",
@@ -415,6 +645,7 @@ export const SUGGESTED_FRIENDS = [
   {
     id: "f3",
     name: "Bùi Ngọc Diệp",
+    handle: "@ngocdiep.hp",
     location: "Hải Phòng",
     avatarText: "ND",
     avatarBg: "#B45309",
